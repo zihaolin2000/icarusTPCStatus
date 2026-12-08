@@ -1,0 +1,925 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../evd/}{../}}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\chan}[1]{#1}  % channel numbers and ranges (roman, so -- gives an en dash)
+
+\title{ICARUS TPC channel status: analysis of runs from\\ 2 November 2025 to 3 November 2026\\[2pt]
+\large 16 runs, 13821--14907}
+\author{M. Carrigan (Fermilab)}
+\date{6 November 2026 (first version 4 November 2026, four runs)}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\clearpage
+
+\section{Summary}
+
+The TPC channel-status database (\texttt{tpc\_channelstatus\_data}, tag v4r0) no longer
+matches what the detector shows in run 14907, and the RMS-based DQM check cannot see the
+most important failure mode.
+
+\begin{itemize}
+  \item \textbf{Still bad:} 32-channel blocks marked dead that still do not respond to
+        tracks (\chan{4288}, \chan{9472}, \chan{33056}, \chan{38240}, \chan{50080}).
+  \item \textbf{Newly bad:} blocks marked good that no longer respond to tracks (for
+        example EW Ind2 \chan{20960--20991} and WE Coll \chan{40448--40479}), plus 35 single
+        channels that are flat or noisy.
+  \item \textbf{Recovered or stale flags:} blocks marked dead or disconnected that respond
+        normally (\chan{16544}, \chan{21568}, \chan{30496}, \chan{46432}, \chan{49792},
+        \chan{52768}). The decoder zeroes these, so good data is discarded.
+\end{itemize}
+
+The signal-dead blocks keep 70--90\% of their neighbours' noise RMS but lose the track
+signal, so an RMS check passes them. A signal-response check is needed.
+
+Comparing 16 runs, about one a month from November 2025 to November 2026
+(Section~\ref{sec:time}), shows that failures follow whole 64-channel readout boards and that
+most changes are sudden and can be dated to a window of a few weeks:
+\begin{itemize}
+  \item EW18/7 and WE18/4 failed together between 1 and 23 March 2026, and stayed dead.
+  \item WW11/2 failed between 15 November and 25 December 2025 and came back between 25 October
+        and 3 November 2026, the same window in which WW05/4 failed.
+  \item WW19/3 is the only board that fades gradually; EE20B/3 0--31 loses its signal in some
+        runs (12 July, 3 November 2026) with no change in noise; EE04/0 Coll is $2\times$ noisy
+        for most of the year.
+\end{itemize}
+Every failure shows the same signature: signal gone, baseline down by 1.5--2\,ADC, coherent
+noise down to 0.2--0.45 of the neighbours, noise RMS down by only 10--20\%. The trigger stream
+(min-bias or majority) makes no difference to these measurements. The database entry in use
+(from December 2024) is correct in every run for only three of the eleven boards examined.
+
+\section{Terms: flanges, boards and blocks}
+\label{sec:terms}
+
+The TPC signals leave the cryostats through feedthrough flanges, and the readout electronics
+are organised by flange. This note uses the following terms.
+
+\begin{itemize}
+  \item \textbf{Flange.} One feedthrough flange, named by readout module and chimney number:
+        for example \textbf{EE06} is chimney 06 of the EE module. The module names EE, EW, WE
+        and WW are the same four TPC readouts used throughout. Chimneys 02--19 have one flange
+        each; the corner chimneys 01 and 20 have three, with suffixes B, M and T (for example
+        EE20B). There are 96 flanges.
+  \item \textbf{Board (slot).} Each flange holds 9 readout boards in slots 0--8 (8 listed in
+        the database for the top corner flanges). The channel-status database calls the slot
+        ``board''; the list of not-active wires calls it ``slot''. They are the same thing.
+        Each board reads 64 channels, numbered locally 0--63. There are 857 boards and 55,296
+        channels.
+  \item \textbf{Board name.} ``EW18/7'' means the board in slot 7 of flange EW18. ``EW18/7
+        0--31'' means its local channels 0--31.
+  \item \textbf{Block.} One half of a board: local channels 0--31 or 32--63. Each half maps to
+        32 consecutive channel numbers starting at a multiple of 32, $32n$ to $32n+31$ (true for
+        1,712 of the 1,713 halves), so a block can be written as a channel range, for example
+        \chan{20960--20991}. All the signal and RMS ratios in this note are per block.
+  \item \textbf{Planes per board.} The two halves of a board can read different wire planes.
+        632 boards read Induction 2 on one half and Collection on the other, 128 read
+        Induction 1 on both halves, 28 Induction 2 on both and 24 Collection on both; the
+        remaining 45, at plane edges, have one or both halves partly without wires. A whole-board
+        failure therefore usually shows on two planes at once.
+  \item \textbf{Not used.} Some corner-chimney slots carry no wires (Table~\ref{tab:known}).
+        Those 2,048 channels are excluded everywhere.
+\end{itemize}
+
+\section{Data and method}
+
+The main results come from run 14907,
+\path{data_run14907_EventBuilder1_art1_12_fstrmBNBMAJORITY_20261103T135357.root}
+(50 events, all four TPC readouts EE, EW, WE, WW). The comparison over time
+(Section~\ref{sec:time}) adds 15 runs from 2 November 2025 to 25 October 2026, one raw file
+each, processed the same way (Table~\ref{tab:time} lists them).
+
+\begin{enumerate}
+  \item \textbf{Decoding.} icaruscode v10\_27\_00, \texttt{DaqDecoderICARUSTPCwROI} only,
+        with \texttt{OutputRawWaveform: true}. Two versions of each waveform are kept:
+        pedestal-subtracted (``raw'') and coherent-noise filtered.
+  \item \textbf{Per-channel statistics.} For every channel and event, from the raw waveform:
+        the RMS over all 4096 ticks, a truncated RMS that measures baseline noise without
+        signal pulses, and the peak amplitude (largest $|\mathrm{ADC}-\mathrm{median}|$).
+        Details in Section~\ref{sec:calc}.
+  \item \textbf{Plane assignment.} Channel to cryostat/TPC/plane from the ICARUS geometry
+        channel-map dump. The 2,048 channels with no wires are excluded.
+  \item \textbf{Database comparison.} Channel status from \path{tpc_channelstatus_data.db}
+        (icarus\_data v10\_21\_00), tag v4r0, latest active IOV (12): 378 dead, 3 low-noise,
+        2,112 disconnected (2,048 of them unwired).
+  \item \textbf{Signal-response test.} A hit-count score per 32-channel block, relative to
+        neighbouring blocks, with a threshold-free amplitude cross-check. Details in
+        Section~\ref{sec:calc}.
+  \item \textbf{Known inactive channels excluded.} The 112 wired channels in the list of
+        not-active TPC wires of 29 October 2026 (Section~\ref{sec:known}) are left out of every
+        block average, including the neighbours'. This changes the board scores by at most 0.04.
+\end{enumerate}
+
+The filtered waveforms are not useful for judging bad channels: the decoder sets every
+database-dead or low-noise channel to exactly zero, so all checks below use the raw
+waveforms.
+
+\subsection{How the numbers are calculated}
+\label{sec:calc}
+
+\paragraph{Noise level (truncated RMS).} For each channel and event, on the raw
+(pedestal-subtracted, not noise-filtered) waveform $x_1,\dots,x_{4096}$:
+\begin{align*}
+  m &= \operatorname{median}(x_i), &
+  \mathrm{MAD} &= \operatorname{median}|x_i - m|, &
+  \sigma &= 1.4826 \times \mathrm{MAD},
+\end{align*}
+then keep the samples with $|x_i - m| \le 3\sigma$ (a single pass) and take their standard
+deviation as \texttt{rmsTrunc}. The cut removes samples (ticks), not channels. A track crossing
+a wire gives a few tens of ticks of large values; those fall outside $3\sigma$ and are dropped,
+so \texttt{rmsTrunc} reflects baseline noise only. The plain RMS, which includes the pulses, is
+also stored but would make a channel that saw a track look noisier. A channel's noise level is
+the median of \texttt{rmsTrunc} over all events in the file.
+
+The factor 1.4826 converts the MAD into a standard deviation for Gaussian noise. Half of a
+Gaussian's samples lie within $\pm0.6745\sigma$ of the median (0.6745 is the 75th-percentile
+point of a unit normal), so $\mathrm{MAD} = 0.6745\,\sigma$ and
+$\sigma = \mathrm{MAD}/0.6745 = 1.4826\times\mathrm{MAD}$. This is the standard scale factor for
+the estimator (scipy's \texttt{median\_abs\_deviation(scale='normal')} uses it). The MAD is used
+instead of the RMS because it barely moves when a minority of samples are signal (it tolerates
+up to 50\% outliers). Cutting a pure Gaussian at $3\sigma$ keeps 99.73\% of samples and makes
+the truncated RMS about 1.3\% low ($0.987\sigma$); this is the same for every channel and
+cancels in all the ratios.
+
+\paragraph{Hit.} For each channel and event, \texttt{peak} is the largest
+$|\mathrm{ADC}-m|$ anywhere in the waveform. The event counts as a hit on that channel if
+$\texttt{peak} > k \times \text{noise level}$, with $k=5$ on Ind1 and Ind2 and $k=8$ on
+Collection (Collection's unipolar pulses are larger than the bipolar induction ones). These
+thresholds were chosen to sit well above noise and below typical track pulses; they were not
+optimised. Because the final number is a ratio to neighbours that use the same thresholds, it is
+not very sensitive to their exact values.
+
+\paragraph{Occupancy.} Per channel, the fraction of events with a hit (for example 4 hits in 50
+events $=0.08$). Per block, the average over an aligned 32-channel block (channels $32n$ to
+$32n+31$, one half of a 64-channel board), using only channels on the block's plane.
+
+\paragraph{Signal score and RMS ratio (the numbers in the board tables).}
+\begin{align*}
+  \text{signal score} &= \frac{\text{block occupancy}}
+     {\operatorname{median}(\text{occupancy of neighbouring blocks})}, \\
+  \text{RMS ratio} &= \frac{\text{block mean noise level}}
+     {\operatorname{median}(\text{noise level of neighbouring blocks})}.
+\end{align*}
+Neighbours are up to 4 aligned blocks on each side in the same TPC and plane, so up to 8;
+blocks with fewer than 6 neighbours (plane edges) are skipped. The score is not capped at 1:
+1.0 means the same as the neighbours, above 1 means more hits, and a block with no signal goes
+towards 0. Comparing to neighbours is needed because the rate of tracks crossing a block depends
+strongly on its position and on the event sample: in 50 cosmic events a typical block has an
+occupancy of only a few percent to about 10\%, but nearby blocks see roughly the same track
+flux, so the ratio cancels most of that.
+
+\paragraph{Amplitude cross-check.} To avoid the threshold altogether, \texttt{peak} is pooled
+over all 32 channels $\times$ all events in a block and the 99th percentile is taken. That picks
+up the track pulses, since tracks hit a few percent of channel-events. It is divided by the same
+quantity for the neighbouring blocks. With no signal at all it bottoms out around 0.25, because
+that percentile then just reflects the largest noise excursions.
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item The score counts events, not charge. A board that still passes a weakened pulse over
+        threshold now and then gets a partial score, which is why fading boards show
+        0.3--0.6 rather than 0.
+  \item Noisy channels score low even when their signal is fine, because the threshold scales
+        with each channel's own noise: a channel at $1.3\times$ noise needs a $1.3\times$
+        larger pulse to count. This is what happened with EE09/4 and EE04/0; the amplitude
+        cross-check catches it.
+  \item With 50 events each block has only a handful of hits, so single-run scores are
+        uncertain by roughly $\pm0.2$--$0.3$ (worse for the 25-event min-bias file of 20 June).
+        A dead block still collects a few hits from noise crossing $5\sigma$ somewhere in 4096
+        ticks, so it rarely reads exactly 0.
+  \item The score is an empirical relative measure, not a calibrated gain or efficiency.
+\end{itemize}
+
+The per-channel statistics are computed in \texttt{wvf\_stats.cc}, the score in
+\texttt{block\_response.py} and the amplitude cross-check in \texttt{amp\_vs\_rms.py}.
+
+\section{Finding: blocks that are noisy but blind}
+
+Whole 32-channel blocks keep most of their noise but stop seeing tracks. In the four failing
+examples in Fig.~\ref{fig:crossings}, a track crossing the block drops to 0.37--0.67 of its
+amplitude outside, while the block's noise RMS is still 0.76--0.87 of its neighbours'
+(Table~\ref{tab:crossings}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{track_crossings.png}
+  \caption{Tracks crossing five 32-channel blocks (block outlined/shaded in red).
+    Top: raw pedestal-subtracted waveforms, tick vs.\ channel, colour scale $\pm25$ ADC.
+    Middle: peak $|\mathrm{ADC}|$ per channel within the tick window of the track.
+    Bottom: noise (truncated) RMS per channel, median over 50 events.
+    The first four blocks lose the track while keeping most of their noise; the last block
+    (marked dead in the database) responds normally.}
+  \label{fig:crossings}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Track amplitude and noise inside each block relative to the channels around it,
+    for the crossings in Fig.~\ref{fig:crossings}.}
+  \label{tab:crossings}
+  \begin{tabular}{llccl}
+    \toprule
+    Block & Database & \shortstack{Track peak\\block/outside} & \shortstack{Noise RMS\\block/outside} & Verdict \\
+    \midrule
+    EE Ind2 \chan{4288--4319}   & dead & 0.67 (faint trace) & 0.79 & still bad \\
+    EW Ind2 \chan{20960--20991} & good & 0.42 (track gone)  & 0.76 & newly bad \\
+    WE Coll \chan{40448--40479} & good & 0.39 (track gone)  & 0.82 & newly bad \\
+    WE Ind2 \chan{35264--35295} & good & 0.37 (track gone)  & 0.87 & newly bad \\
+    EW Ind2 \chan{16544--16575} & dead & 1.08 (normal)      & 0.97 & stale flag, working \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The peak ratio does not go to zero because the noise alone gives a peak of about 7--10 ADC
+in the window. Inside the failing blocks the noise also lacks the horizontal coherent-noise
+bands seen on neighbouring channels, so it does not come through the same path as the
+neighbours' noise.
+
+A first guess is the sense wires losing their connection to the preamplifiers: the amplifiers
+would still produce their own noise, somewhat lower without the wire capacitance, but no charge
+would reach them. The one known disconnected flat cable (WW01B/0 32--63,
+Section~\ref{sec:known}) argues against a simple disconnection at the cable: it shows only
+$0.34\times$ the neighbours' noise, against $0.7$--$0.9\times$ here. Either the break is nearer
+the wires, so the cable still loads the preamplifier, or the fault is elsewhere in the signal
+path. Test pulses would help separate these.
+
+\section{Why the RMS check misses it}
+
+A 15--30\% drop in RMS is inside the normal channel-to-channel spread, so a per-channel RMS
+check passes these blocks. Typical raw truncated RMS is 5.2--5.5 ADC on Ind1 and 3.0--3.2 ADC
+on Ind2 and Collection; the blind blocks sit at about 2.4--2.6 ADC on Ind2/Coll, well above
+any reasonable ``dead'' threshold.
+
+What changes is the response to charge, not the noise. Checks that would catch it:
+\begin{itemize}
+  \item \textbf{Hit occupancy vs.\ neighbouring blocks:} the fraction of events with a pulse
+        above a few times the channel's own noise, averaged over a 32-channel block and
+        compared with nearby blocks. This is what flagged the blocks here
+        (\texttt{block\_response.py}).
+  \item \textbf{Correlation with neighbours:} the coherent noise on a working channel follows
+        its neighbours; on a disconnected channel it does not.
+  \item \textbf{A step in RMS at block boundaries:} a small but sharp RMS step exactly at a
+        32-channel boundary (bottom row of Fig.~\ref{fig:crossings}) is a cheap warning sign
+        even when the absolute RMS looks fine.
+\end{itemize}
+
+\section{Channel lists}
+
+Block ratios (Table~\ref{tab:blocks}) compare each 32-channel block with the 4 blocks on each
+side in the same plane, over 50 events. ``Signal'' is the fraction of events with a pulse
+above $5\times$ the channel's noise ($8\times$ on Collection).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{32-channel blocks whose behaviour disagrees with the database, or that the
+    database flags and still fail.}
+  \label{tab:blocks}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llllllll}
+    \toprule
+    Block & Plane & Flange & Board (local ch) & Database & \shortstack{RMS/\\neighbours} & \shortstack{Signal/\\neighbours} & Class \\
+    \midrule
+    \chan{4288--4319} & EE Ind2 & EE06 & 8 (32--63) & dead & 0.80 & 0.08 & still bad \\
+    \chan{9472--9503} & EE Coll & EE06 & 8 (0--31) & dead & 0.83 & 0.27 & still bad \\
+    \chan{33056--33087} & WE Ind2 & WE10 & 7 (32--63) & dead & 0.88 & 0.22 & still bad \\
+    \chan{38240--38271} & WE Coll & WE10 & 7 (0--31) & dead & 0.90 & 0.34 & still bad \\
+    \chan{50080--50111} & WW Coll & WW01B & 0 (32--63) & dead & 0.35$^{c}$ & 0.00$^{c}$ & not cabled (known) \\
+    \midrule
+    \chan{20960--20991} & EW Ind2 & EW18 & 7 (0--31) & good & 0.71 & 0.04 & newly bad \\
+    \chan{27296--27327} & EW Coll & EW18 & 7 (32--63) & good & 0.86 & 0.14 & newly bad (other half) \\
+    \chan{35264--35295} & WE Ind2 & WE18 & 4 (32--63) & good & 0.87 & 0.10 & newly bad \\
+    \chan{40448--40479} & WE Coll & WE18 & 4 (0--31) & good & 0.83 & 0.15 & newly bad \\
+    \chan{48768--48799} & WW Ind2 & WW19 & 3 (0--31) & good & 0.85 & 0.21 & newly bad \\
+    \chan{55104--55135} & WW Coll & WW19 & 3 (32--63) & good & 1.02 & 0.19 & newly bad (other half) \\
+    \chan{21312--21343} & EW Ind2 & EW20B & 8 (0--31) & good & 0.62 & 0.18 & newly bad (also quiet) \\
+    \chan{44768--44799} & WW Ind2 & WW05 & 4 (0--31) & good & 0.84 & 0.30 & newly bad, borderline \\
+    \chan{13600--13631} & EE Coll & EE20B & 3 (0--31) & good & 1.03 & 0.00 & intermittent$^{d}$ \\
+    \chan{5024--5055} & EE Ind2 & EE09 & 4 (32--63) & good & 1.32 & 0.33 & noisy, not dead$^{a}$ \\
+    \midrule
+    \chan{16544--16575} & EW Ind2 & EW03 & 4 (0--31) & dead & 0.97 & 0.96 & stale flag, working \\
+    \chan{21568--21599} & EW Ind2 & EW20B & 8 (32--63) & dead & 0.95 & 0.95 & stale flag, working \\
+    \chan{46432--46463} & WW Ind2 & WW11 & 2 (0--31) & dead & 0.91 & 1.00 & intermittent$^{b}$ \\
+    \chan{52768--52799} & WW Coll & WW11 & 2 (32--63) & dead & 0.99 & 1.28 & intermittent$^{b}$ \\
+    \chan{30496--30527} & WE Ind2 & WE01B & 8 (0--31) & disconn. & 0.76 & 1.24 & stale flag, working \\
+    \chan{49792--49823} & WW Coll & WW01B & 1 (0--31) & disconn. & 1.12 & 0.72 & stale flag, working \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \raggedright
+  $^{a}$ Peak amplitude is normal ($0.93$--$1.26\times$ neighbours); the low score comes from its
+  $1.3\times$ noise, which raises the hit threshold (Section~\ref{sec:calc}).\\
+  $^{b}$ Dead from 25 December 2025 to 25 October 2026, working before and after
+  (Section~\ref{sec:time}).\\
+  $^{c}$ Whole block is a known disconnected flat cable, so it is excluded from the averages;
+  values shown are without the exclusion.\\
+  $^{d}$ No signal on 12 July and 3 November 2026, normal in the other 14 runs, with unchanged
+  noise (Section~\ref{sec:time}).
+\end{table}
+
+Flange, board and local channel come from the same database. Each 64-channel board feeds two
+planes (local channels 0--31 and 32--63), so most failures are whole boards: EE06/8 and WE10/7
+(already flagged), and EW18/7, WE18/4 and WW19/3 (not flagged). On EW20B/8 the database marks
+the 32--63 half dead, but in the data it is the 0--31 half that fails.
+
+Table~\ref{tab:single} lists single channels the database marks good that look bad.
+``Quiet'' means truncated RMS below $0.3\times$ the median of database-good channels in the
+same TPC and plane; ``noisy'' means above $2\times$. Values are medians over 50 events.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Single channels marked good in the database that are quiet or noisy in run 14907.
+    Quiet channels in bold are not in the not-active list of 29 October 2026; the others are.}
+  \label{tab:single}
+  \begin{tabular}{llp{7.2cm}l}
+    \toprule
+    Readout & Plane & Quiet & Noisy \\
+    \midrule
+    EE & Ind1 & --- & 1827, 1829 \\
+    EE & Ind2 & 3062, \textbf{4222}, \textbf{4350} & --- \\
+    EE & Coll & 8944, 9388--9390, 9392--9393, 9504--9508 & 11327 \\
+    EW & Ind1 & \textbf{16007} & --- \\
+    EW & Coll & 22912--22913, 24221, 25663, 26746--26747, 27393, 27512 & 27040, 27070--27071 \\
+    WE & Ind1 & 29039, 29042 & --- \\
+    WE & Ind2 & \textbf{32801--32802} & --- \\
+    WW & Ind1 & 41660 & --- \\
+    WW & Coll & 49686 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+24 of the 29 quiet channels are electrically isolated wires in the not-active list
+(Section~\ref{sec:known}), which confirms the single-channel check; the 5 in bold are not
+listed. Several of these sit next to channels already marked dead (9388--9393 beside 9387 and 9391;
+9504--9508 beside 9472--9503), so some groups look only partly flagged. Of the 381 channels
+the database marks dead or low-noise, 44 are quiet, 2 noisy and 335 look normal by RMS; the
+full list is in \texttt{bad\_channels.csv}.
+
+Figure~\ref{fig:evd} shows one full event with every database-flagged (red) and newly
+observed (white) bad channel boxed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{evd_30348_all.png}
+  \caption{Run 14907 event 30348, raw pedestal-subtracted waveforms (tick vs.\ channel,
+    $\pm25$ ADC, viridis). Rows: EE, EW, WE, WW readouts; columns: Ind1, Ind2, Collection.
+    Red boxes: channels flagged in the channel-status database. White boxes: channels marked
+    good but quiet or noisy in this run (single-channel RMS criterion). Dark blue: channels
+    with no wires.}
+  \label{fig:evd}
+\end{figure}
+
+\section{November 2025 to November 2026: when each board changed}
+\label{sec:time}
+
+Sixteen runs were compared, about one a month from 2 November 2025 to 3 November 2026, with
+extra runs on both sides of each DAQ software change (Table~\ref{tab:time} lists them). Each
+is one raw file of 50 events, except run 14311 (20 June 2026, 25 events). August and September
+2026 have no usable runs: the physics runs then were summer test runs without the full TPC.
+The database state is the same on every date (IOV 12, valid from 10 December 2024), so every
+difference below comes from the detector.
+
+\paragraph{The trigger stream does not matter for this.} Most of the new runs used the
+Overlays configuration, which writes no off-beam majority stream, so they are off-beam
+min-bias files. Across the 16 runs the whole-detector noise (truncated RMS: 3.03--3.05\,ADC on
+Collection), pedestal width and pulse occupancy agree between min-bias and majority files
+within the run-to-run spread (Fig.~\ref{fig:streams}); min-bias reads about 0.01\,ADC (0.3\%)
+lower in noise. At the surface the cosmic-ray rate dominates every readout window whatever the
+trigger, so the block ratios used here are comparable between streams. One feature in
+Fig.~\ref{fig:streams} is not followed up here: Induction~1 pulse occupancy drops to 0.29 and
+0.27 in the 30 June and 12 July runs (the first runs on DAQ v2\_02\_00), against 0.30--0.33
+otherwise, and is back to normal in October.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{compare_runs_16runs.png}
+  \caption{Whole-detector waveform metrics per run, averaged over the four TPCs: truncated RMS,
+    full minus truncated RMS (signal activity), pulse occupancy and pedestal width. Colour is
+    the plane, marker shape the trigger stream.}
+  \label{fig:streams}
+\end{figure}
+
+\paragraph{Why the same board shows up dead on Induction 2 and Collection.} By design, 632 of
+the 857 TPC readout boards read Induction 2 on one 32-channel half and Collection on the other.
+A board dead on both planes is therefore one 64-channel board failing, not two coincident
+failures. Because Ind2 and Collection are separate wire planes with different bias voltages, a
+fault shared by both points to the board or its connection to the flange, not to the wires or
+a plane's bias. The amplifiers still produce noise, so the board electronics are powered. A
+channel-map error would show signals displaced to other channels, but these blocks show no
+charge signal at all.
+
+\begin{landscape}
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{Signal score (hit occupancy relative to neighbouring blocks, 1.0 = normal) of every problem board half in all 16 runs. Bold: below 0.5. Known inactive channels excluded; $^{*}$ WW01B/0 without the exclusion (whole block listed). Stream: MJ = off-beam BNB majority, MB = off-beam BNB min-bias, MBc = off-beam min-bias calibration, on = on-beam BNB majority.}
+\label{tab:time}
+\begin{tabular}{llcccccccccccccccc}\toprule
+Board half & DB & \shortstack{13821\\02 Nov\\25} & \shortstack{13878\\15 Nov\\25} & \shortstack{13967\\25 Dec\\25} & \shortstack{14003\\18 Jan\\26} & \shortstack{14082\\01 Mar\\26} & \shortstack{14156\\23 Mar\\26} & \shortstack{14190\\10 Apr\\26} & \shortstack{14206\\17 Apr\\26} & \shortstack{14256\\12 May\\26} & \shortstack{14286\\04 Jun\\26} & \shortstack{14311\\20 Jun\\26} & \shortstack{14368\\30 Jun\\26} & \shortstack{14404\\12 Jul\\26} & \shortstack{14843\\06 Oct\\26} & \shortstack{14888\\25 Oct\\26} & \shortstack{14907\\03 Nov\\26} \\
+ & & MJ & MB & MJ & MB & MB & MB & MB & MJ & MB & MJ & MBc & MB & MB & MB & MB & on \\\midrule
+\multicolumn{18}{l}{\textit{Bad all year}} \\
+EE06/8 Ind2 & dead & \textbf{0.19} & \textbf{0.11} & \textbf{0.06} & \textbf{0.26} & \textbf{0.20} & \textbf{0.19} & \textbf{0.17} & \textbf{0.07} & \textbf{0.21} & \textbf{0.04} & \textbf{0.08} & \textbf{0.12} & \textbf{0.11} & \textbf{0.05} & \textbf{0.16} & \textbf{0.08} \\
+EE06/8 Coll & dead & \textbf{0.45} & \textbf{0.48} & \textbf{0.32} & 0.56 & 0.52 & 0.50 & 0.59 & \textbf{0.34} & 0.52 & \textbf{0.33} & \textbf{0.34} & \textbf{0.35} & \textbf{0.43} & \textbf{0.38} & \textbf{0.41} & \textbf{0.27} \\
+WE10/7 Ind2 & dead & \textbf{0.41} & \textbf{0.44} & \textbf{0.25} & \textbf{0.31} & \textbf{0.35} & \textbf{0.31} & \textbf{0.49} & \textbf{0.27} & \textbf{0.31} & \textbf{0.33} & \textbf{0.37} & \textbf{0.13} & \textbf{0.35} & \textbf{0.26} & \textbf{0.23} & \textbf{0.22} \\
+WE10/7 Coll & dead & 0.57 & 0.50 & \textbf{0.39} & \textbf{0.46} & \textbf{0.38} & 0.50 & \textbf{0.45} & \textbf{0.42} & \textbf{0.38} & \textbf{0.29} & 0.58 & 0.54 & \textbf{0.35} & \textbf{0.37} & \textbf{0.42} & \textbf{0.34} \\
+WW01B/0 Coll$^{*}$ & dead & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} \\
+\multicolumn{18}{l}{\textit{Bad all year, not flagged}} \\
+EW20B/8 0--31 Ind2 & good & \textbf{0.07} & \textbf{0.03} & \textbf{0.11} & \textbf{0.16} & \textbf{0.23} & \textbf{0.08} & \textbf{0.43} & \textbf{0.29} & \textbf{0.17} & \textbf{0.04} & \textbf{0.07} & \textbf{0.04} & \textbf{0.09} & \textbf{0.11} & \textbf{0.28} & \textbf{0.18} \\
+WW19/3 Ind2 & good & \textbf{0.45} & \textbf{0.19} & \textbf{0.23} & \textbf{0.22} & \textbf{0.21} & \textbf{0.30} & \textbf{0.21} & \textbf{0.30} & \textbf{0.29} & \textbf{0.35} & \textbf{0.19} & \textbf{0.21} & \textbf{0.24} & \textbf{0.33} & \textbf{0.27} & \textbf{0.21} \\
+WW19/3 Coll & good & 0.64 & 0.73 & 0.69 & 0.54 & \textbf{0.36} & 0.55 & 0.54 & 0.62 & \textbf{0.40} & \textbf{0.48} & \textbf{0.30} & \textbf{0.36} & \textbf{0.39} & \textbf{0.47} & \textbf{0.36} & \textbf{0.19} \\
+\multicolumn{18}{l}{\textit{Changed during the year}} \\
+EW18/7 Ind2 & good & 1.09 & 0.92 & 1.15 & 0.98 & 0.82 & \textbf{0.23} & \textbf{0.07} & \textbf{0.00} & \textbf{0.06} & \textbf{0.02} & \textbf{0.01} & \textbf{0.01} & \textbf{0.09} & \textbf{0.02} & \textbf{0.04} & \textbf{0.04} \\
+EW18/7 Coll & good & 1.24 & 1.19 & 1.05 & 1.07 & 1.06 & 0.54 & \textbf{0.17} & \textbf{0.07} & \textbf{0.19} & \textbf{0.11} & \textbf{0.21} & \textbf{0.10} & \textbf{0.22} & \textbf{0.43} & \textbf{0.16} & \textbf{0.14} \\
+WE18/4 Ind2 & good & 0.67 & 0.99 & 1.33 & 0.97 & 1.02 & \textbf{0.21} & \textbf{0.11} & \textbf{0.14} & \textbf{0.14} & \textbf{0.34} & \textbf{0.41} & \textbf{0.17} & \textbf{0.41} & \textbf{0.10} & \textbf{0.18} & \textbf{0.10} \\
+WE18/4 Coll & good & 1.01 & 1.01 & 1.12 & 1.15 & 1.11 & \textbf{0.44} & \textbf{0.36} & \textbf{0.44} & \textbf{0.40} & 0.63 & \textbf{0.35} & 0.54 & 0.57 & \textbf{0.32} & \textbf{0.38} & \textbf{0.15} \\
+WW11/2 Ind2 & dead & 1.09 & 1.43 & \textbf{0.06} & \textbf{0.14} & \textbf{0.09} & \textbf{0.17} & \textbf{0.19} & \textbf{0.17} & \textbf{0.06} & \textbf{0.13} & \textbf{0.07} & \textbf{0.19} & \textbf{0.07} & \textbf{0.22} & \textbf{0.08} & 1.00 \\
+WW11/2 Coll & dead & 1.10 & 0.87 & \textbf{0.23} & \textbf{0.34} & \textbf{0.29} & \textbf{0.23} & \textbf{0.35} & \textbf{0.24} & \textbf{0.28} & \textbf{0.44} & \textbf{0.22} & \textbf{0.18} & \textbf{0.36} & \textbf{0.41} & \textbf{0.34} & 1.28 \\
+WW05/4 Ind2 & good & 1.31 & 1.43 & 1.09 & 1.21 & 1.14 & 1.19 & 1.44 & 1.14 & 1.48 & 1.20 & 1.18 & 1.27 & 1.41 & 1.34 & 1.18 & \textbf{0.30} \\
+WW05/4 Coll & good & 1.19 & 0.91 & 1.13 & 1.01 & 1.00 & 1.10 & 1.10 & 0.91 & 0.98 & 1.04 & 0.90 & 1.09 & 1.19 & 0.98 & 1.06 & \textbf{0.43} \\
+EE20B/3 0--31 Coll & good & 0.72 & 0.92 & 1.20 & 0.61 & 1.14 & 0.81 & 1.58 & 0.94 & 0.95 & 0.99 & 0.89 & 1.52 & \textbf{0.07} & 0.64 & 1.26 & \textbf{0.00} \\
+\multicolumn{18}{l}{\textit{Flagged, but working all year}} \\
+EW03/4 Ind2 & dead & 1.13 & 1.34 & 1.14 & 1.16 & 0.95 & 1.04 & 1.06 & 0.87 & 0.80 & 1.16 & 1.02 & 0.89 & 0.94 & 1.00 & 0.95 & 0.96 \\
+EW20B/8 32--63 Ind2 & dead & 1.11 & 1.47 & 1.21 & 1.22 & 1.34 & 1.32 & 1.06 & 1.40 & 0.65 & 1.13 & 0.90 & 1.37 & 1.29 & 0.69 & 0.98 & 0.95 \\
+WE01B/8 Ind2 & disc. & 1.82 & 1.48 & 2.11 & 1.64 & 1.67 & 1.20 & 1.46 & 1.42 & 1.76 & 1.71 & 1.55 & 1.52 & 1.32 & 1.47 & 1.69 & 1.24 \\
+WW01B/1 Coll & disc. & 0.97 & 0.80 & 0.94 & 0.97 & \textbf{0.46} & 0.54 & 0.63 & 0.60 & 1.12 & 0.58 & 1.31 & 0.88 & 0.77 & 0.76 & 0.79 & 0.72 \\
+\bottomrule\end{tabular}\end{table}
+\end{landscape}
+
+
+\paragraph{When the boards changed.} Table~\ref{tab:change} gives the window for each change
+and the values before and after it. The changes come in four kinds.
+\begin{itemize}
+  \item \textbf{Sudden failures, in pairs.} EW18/7 and WE18/4 both failed between 1 March
+        (run 14082) and 23 March 2026 (run 14156). The window contains the trial of DAQ
+        v2\_0\_00 (19--27 March), but both boards stayed dead after the DAQ went back to
+        v1\_10\_09 (run 14190, 10 April) and through every later version, so this was a
+        change in the hardware, not the software. WW05/4 failed between 25 October (run
+        14888) and 3 November 2026 (run 14907), the same window in which WW11/2 came back.
+        Both windows are worth checking in the e-log: one event, or work on the electronics,
+        would explain each pair.
+  \item \textbf{One outage and a recovery.} WW11/2 worked on 2 and 15 November 2025, was dead
+        in all 11 runs from 25 December 2025 to 25 October 2026, and worked again on
+        3 November 2026. It did not switch on and off; it failed once and came back once. The
+        database flag (dead since December 2024) was right only during that outage.
+  \item \textbf{Gradual fading.} WW19/3 Collection is the only gradual case: its score goes
+        from 0.64--0.73 (November--December 2025) to about 0.5 (spring), 0.3--0.5 (summer and
+        autumn) and 0.19 (3 November 2026), with its coherent noise falling slowly from 0.60
+        to 0.48 and no step in baseline. Its Ind2 half has been weak (0.19--0.35) in every run
+        after 2 November 2025. WE18/4, described as fading in the four-run comparison, in fact
+        failed abruptly in March; its scores since then vary between 0.1 and 0.6 because it
+        keeps some response.
+  \item \textbf{Intermittent, with normal noise.} EE20B/3 0--31 (Collection) has no signal on
+        12 July (score 0.07) and 3 November 2026 (0.00) but is normal in every other run,
+        including 6 and 25 October. Its noise RMS (1.00--1.03), baseline ($+6.0$\,ADC) and
+        coherent noise (1.0) do not change at all, so this is not the failing-board signature
+        of the others. Two runs near zero are well outside the $\pm0.2$--$0.3$ statistical
+        spread, so it is a real, intermittent loss of signal.
+\end{itemize}
+EE04/0 Collection is the noisy case: $2\times$ the neighbours' RMS and $2.4$--$3\times$ their
+coherent noise from 15 November 2025 to 12 July 2026 and again on 25 October 2026, but normal on
+2 November 2025, 6 October and 3 November 2026 (Table~\ref{tab:ped}). Its low score in those
+runs comes from the noise, not from missing signal (its peak amplitude stays at
+$0.7$--$2.6\times$). EE09/4 Ind2 is $1.3\times$ noisy in every run.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Each board change: the last run before and the first run after it, and the mean of
+    each quantity over all runs before / after (signal score, peak amplitude and noise RMS
+    relative to neighbours, step in baseline relative to neighbours, coherent noise relative to
+    neighbours). Coherent noise is not measurable on WW11/2, which the database masks.}
+  \label{tab:change}
+  \begin{tabular}{llllccccc}
+    \toprule
+    Board half & Change & Last before & First after & Score & Amplitude & RMS & $\Delta$baseline & Coh.\ noise \\
+    \midrule
+    EW18/7 Ind2  & fails   & 14082, 1 Mar 26  & 14156, 23 Mar 26 & 0.99 $\to$ 0.05 & 0.94 $\to$ 0.32 & 0.93 $\to$ 0.73 & $-1.4$ & 0.84 $\to$ 0.22 \\
+    EW18/7 Coll  & fails   & 14082, 1 Mar 26  & 14156, 23 Mar 26 & 1.12 $\to$ 0.21 & 1.52 $\to$ 0.29 & 0.95 $\to$ 0.88 & $-1.6$ & 0.73 $\to$ 0.24 \\
+    WE18/4 Ind2  & fails   & 14082, 1 Mar 26  & 14156, 23 Mar 26 & 1.00 $\to$ 0.21 & 1.17 $\to$ 0.46 & 0.93 $\to$ 0.83 & $-1.7$ & 0.96 $\to$ 0.40 \\
+    WE18/4 Coll  & fails   & 14082, 1 Mar 26  & 14156, 23 Mar 26 & 1.08 $\to$ 0.42 & 0.94 $\to$ 0.58 & 0.90 $\to$ 0.81 & $-1.9$ & 0.86 $\to$ 0.36 \\
+    WW11/2 Ind2  & fails   & 13878, 15 Nov 25 & 13967, 25 Dec 25 & 1.17 $\to$ 0.13 & 0.93 $\to$ 0.33 & 0.92 $\to$ 0.76 & $-1.5$ & n/a \\
+    WW11/2 Coll  & fails   & 13878, 15 Nov 25 & 13967, 25 Dec 25 & 1.08 $\to$ 0.30 & 0.97 $\to$ 0.40 & 0.99 $\to$ 0.83 & $-1.6$ & n/a \\
+    WW11/2 Ind2  & returns & 14888, 25 Oct 26 & 14907, 3 Nov 26  & 0.08 $\to$ 1.00 & 0.28 $\to$ 0.88 & 0.76 $\to$ 0.91 & $+1.2$ & n/a \\
+    WW11/2 Coll  & returns & 14888, 25 Oct 26 & 14907, 3 Nov 26  & 0.34 $\to$ 1.28 & 0.36 $\to$ 1.25 & 0.83 $\to$ 0.98 & $+0.2$ & n/a \\
+    WW05/4 Ind2  & fails   & 14888, 25 Oct 26 & 14907, 3 Nov 26  & 1.27 $\to$ 0.30 & 0.89 $\to$ 0.52 & 0.99 $\to$ 0.82 & $-1.7$ & 1.05 $\to$ 0.38 \\
+    WW05/4 Coll  & fails   & 14888, 25 Oct 26 & 14907, 3 Nov 26  & 1.04 $\to$ 0.43 & 1.06 $\to$ 0.56 & 1.01 $\to$ 0.86 & $-1.7$ & 1.09 $\to$ 0.42 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \raggedright
+  For the WW11/2 return the ``before'' values are run 14888 alone and ``after'' is run 14907.
+\end{table}
+
+Of the boards in Table~\ref{tab:time}, the database flag is right in every run only for
+EE06/8, WE10/7 and WW01B/0. EW20B/8 0--31 is dead in every run but flagged good; EW03/4 and
+EW20B/8 32--63 work in every run but are flagged dead; WE01B/8 and WW01B/1, flagged
+disconnected, respond in every run (WW01B/1 dips to 0.46--0.63 in a few runs, with normal
+amplitude). Every board that changed during the year is unflagged or flagged wrongly for most
+of it, which fits a database last updated in December 2024 while the hardware kept changing.
+
+\paragraph{Low amplitude with near-normal RMS holds in every run.} On the signal-dead boards
+the peak amplitude is mostly $0.2$--$0.5\times$ the neighbours (up to 0.6 in a few runs) while the RMS stays at $0.7$--$0.9\times$,
+in all 16 runs (all values per run are in \path{outputs/comparison/boards/board_scores.txt}).
+An RMS cut at the usual $0.3$--$0.5\times$ would not catch them. When a board fails, amplitude
+and RMS move together but the RMS change is small: $-0.1$ to $-0.2$ (Table~\ref{tab:change}).
+WW01B/0 is the exception: it is a known disconnected flat cable, dead with low RMS
+($0.33$--$0.34\times$ in every run), and an RMS check would catch it.
+
+\paragraph{The EE12 flange gap is specific to run 14311.} All 9 boards of EE12 (576 channels:
+EE Ind2 \chan{5760--6047} and EE Coll \chan{10944--11231}) have no waveforms in run 14311 (20
+June), and read out normally in all 15 other runs. Run 14311 also has 11 impossible peak values
+(up to 61,451\,ADC) and run 14082 two (53,636\,ADC), which suggests a few corrupted samples in
+those files; the other 14 files have none.
+
+\section{Baselines next to neighbouring boards, and a timeline per board}
+\label{sec:ped}
+
+The decoder stores two numbers with every RAW digit: \texttt{GetPedestal()}, the baseline it fits
+for that channel in that event (the waveform is already baseline-subtracted), and
+\texttt{GetSigma()}, the full noise RMS. The filtered digit stores the RMS left after
+coherent-noise removal. From these, \texttt{ped\_stats.cc} and \texttt{ped\_timeline.py} give,
+for every problem block and each of the 16 runs:
+the baseline relative to the median of the 4 blocks on each side in the same plane
+($\Delta$baseline, ADC; the decoder stores the pedestal with a minus sign, so the plots use
+$-$\texttt{GetPedestal()}), and the coherent noise
+$\sqrt{\sigma_\text{raw}^2-\sigma_\text{filt}^2}$ relative to the same neighbours. Listed
+not-active channels are left out of the neighbours.
+
+\paragraph{Every board half has its own flat baseline.} Figure~\ref{fig:ped} shows the baseline
+stepping by up to $\pm 25$\,ADC from one 32-channel block to the next, while channels inside a
+block agree to 0.3--0.6\,ADC. So the absolute offset of a block says nothing about whether it
+works: the problem blocks sit inside the normal range (WW01B/1, $-37$\,ADC, is the largest and it
+works). For healthy blocks the offset is stable to about 1\,ADC over the whole year
+(EE01B/4: $+13.0$ to $+14.5$\,ADC in Table~\ref{tab:ped}).
+
+\paragraph{When a board fails, its baseline drops by about 1.5--2\,ADC and its coherent noise
+mostly disappears.} Every failure in Table~\ref{tab:change} shows it, in the same run as the
+loss of signal: EW18/7 and WE18/4 between 1 and 23 March 2026, WW11/2 between 15 November and
+25 December 2025, and WW05/4 between 25 October and 3 November 2026. Both halves of each board
+(Ind2 and Coll) move together: the baseline falls by 1.4--1.9\,ADC relative to the neighbours,
+the coherent noise falls to 0.2--0.45 of the neighbours, and the signal goes with it. When WW11/2
+came back in November 2026 its Ind2 baseline rose again by 1.2\,ADC. WE18/4's coherent noise
+partly returned over the summer (0.31 in March, about 0.5 in June--July) and fell back to 0.3 in
+October, while its signal stayed low. WW19/3, the one gradual case, has no step at all: its
+coherent noise falls slowly over the year (Coll 0.60 to 0.48, Ind2 0.52 to 0.40). Signal and
+coherent noise both enter from the wire side, while the remaining noise is the board's own, so a
+likely explanation is that these boards lost the connection to their wires (cable or connector)
+rather than an amplifier failing. This is an interpretation, not checked on the hardware.
+
+\begin{landscape}
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{Top: coherent noise relative to neighbouring blocks for the unmasked boards that changed (DB-masked blocks have none, the filter zeroes them). Bottom: baseline relative to the neighbours' median (ADC), including WW11/2. Bold: coherent noise below 0.5.}
+\label{tab:ped}
+\begin{tabular}{lcccccccccccccccc}\toprule
+Board half & \shortstack{13821\\02 Nov\\25} & \shortstack{13878\\15 Nov\\25} & \shortstack{13967\\25 Dec\\25} & \shortstack{14003\\18 Jan\\26} & \shortstack{14082\\01 Mar\\26} & \shortstack{14156\\23 Mar\\26} & \shortstack{14190\\10 Apr\\26} & \shortstack{14206\\17 Apr\\26} & \shortstack{14256\\12 May\\26} & \shortstack{14286\\04 Jun\\26} & \shortstack{14311\\20 Jun\\26} & \shortstack{14368\\30 Jun\\26} & \shortstack{14404\\12 Jul\\26} & \shortstack{14843\\06 Oct\\26} & \shortstack{14888\\25 Oct\\26} & \shortstack{14907\\03 Nov\\26} \\\midrule
+\multicolumn{17}{l}{\textit{Coherent noise / neighbours}} \\
+EW18/7 Ind2 & 0.84 & 0.85 & 0.85 & 0.82 & 0.82 & \textbf{0.28} & \textbf{0.21} & \textbf{0.21} & \textbf{0.22} & \textbf{0.21} & \textbf{0.20} & \textbf{0.20} & \textbf{0.20} & \textbf{0.21} & \textbf{0.21} & \textbf{0.21} \\
+EW18/7 Coll & 0.73 & 0.74 & 0.74 & 0.71 & 0.72 & \textbf{0.29} & \textbf{0.23} & \textbf{0.23} & \textbf{0.24} & \textbf{0.24} & \textbf{0.24} & \textbf{0.23} & \textbf{0.23} & \textbf{0.24} & \textbf{0.24} & \textbf{0.23} \\
+WE18/4 Ind2 & 0.96 & 0.98 & 0.94 & 0.96 & 0.95 & \textbf{0.31} & \textbf{0.32} & \textbf{0.37} & \textbf{0.46} & \textbf{0.48} & \textbf{0.46} & \textbf{0.49} & 0.50 & \textbf{0.35} & \textbf{0.36} & \textbf{0.33} \\
+WE18/4 Coll & 0.88 & 0.87 & 0.85 & 0.85 & 0.86 & \textbf{0.29} & \textbf{0.30} & \textbf{0.33} & \textbf{0.39} & \textbf{0.42} & \textbf{0.41} & \textbf{0.43} & \textbf{0.44} & \textbf{0.29} & \textbf{0.32} & \textbf{0.29} \\
+WW05/4 Ind2 & 1.05 & 1.07 & 1.06 & 1.04 & 1.04 & 1.03 & 1.03 & 1.06 & 1.05 & 1.05 & 1.09 & 1.04 & 1.06 & 1.05 & 1.05 & \textbf{0.38} \\
+WW05/4 Coll & 1.08 & 1.11 & 1.09 & 1.07 & 1.07 & 1.08 & 1.07 & 1.09 & 1.08 & 1.08 & 1.14 & 1.08 & 1.10 & 1.08 & 1.10 & \textbf{0.42} \\
+WW19/3 Ind2 & 0.52 & 0.51 & \textbf{0.48} & \textbf{0.48} & \textbf{0.47} & 0.52 & 0.54 & 0.57 & \textbf{0.44} & \textbf{0.43} & \textbf{0.41} & \textbf{0.41} & \textbf{0.47} & \textbf{0.44} & \textbf{0.42} & \textbf{0.40} \\
+WW19/3 Coll & 0.60 & 0.61 & 0.57 & 0.57 & 0.58 & 0.61 & 0.63 & 0.66 & 0.53 & 0.51 & 0.51 & 0.50 & 0.56 & 0.53 & 0.51 & \textbf{0.48} \\
+EW20B/8 0--31 Ind2 & \textbf{0.34} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.36} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} & \textbf{0.35} \\
+EE04/0 Coll & 1.09 & 2.56 & 2.66 & 2.65 & 2.67 & 2.70 & 2.70 & 2.68 & 2.40 & 2.86 & 2.98 & 2.81 & 2.77 & 1.02 & 2.27 & 1.04 \\
+EE01B/4 Ind2 (healthy) & 0.92 & 0.92 & 0.92 & 0.88 & 0.87 & 0.89 & 0.89 & 0.89 & 0.93 & 0.92 & 0.93 & 0.92 & 0.93 & 0.93 & 0.94 & 0.94 \\
+\midrule
+\multicolumn{17}{l}{\textit{$\Delta$baseline vs neighbours (ADC)}} \\
+EW18/7 Ind2 & +12.3 & +12.7 & +12.4 & +12.2 & +12.2 & +10.5 & +10.8 & +11.2 & +10.6 & +10.8 & +11.0 & +11.1 & +11.1 & +11.0 & +11.1 & +11.1 \\
+EW18/7 Coll & +10.3 & +10.2 & +10.5 & +9.7 & +9.6 & +8.2 & +8.3 & +8.7 & +8.4 & +8.6 & +8.1 & +8.3 & +8.3 & +8.2 & +8.4 & +9.4 \\
+WE18/4 Ind2 & +9.0 & +9.2 & +9.1 & +8.8 & +9.0 & +7.5 & +7.6 & +7.0 & +7.2 & +7.4 & +7.5 & +7.3 & +7.3 & +7.2 & +7.7 & +7.0 \\
+WE18/4 Coll & +4.4 & +4.4 & +4.5 & +4.2 & +4.2 & +2.4 & +2.7 & +2.3 & +2.5 & +2.4 & +2.6 & +2.5 & +2.7 & +2.5 & +2.2 & +2.2 \\
+WW05/4 Ind2 & +20.4 & +20.8 & +20.5 & +20.7 & +20.6 & +20.7 & +18.8 & +20.9 & +20.5 & +20.7 & +20.7 & +20.6 & +20.6 & +20.8 & +20.9 & +18.9 \\
+WW05/4 Coll & +15.3 & +15.2 & +15.4 & +15.3 & +15.4 & +15.3 & +15.3 & +15.3 & +15.4 & +15.3 & +15.5 & +15.5 & +15.5 & +15.4 & +15.5 & +13.7 \\
+WW19/3 Ind2 & -8.9 & -8.9 & -8.7 & -9.0 & -9.0 & -8.6 & -8.5 & -8.8 & -8.7 & -8.7 & -8.5 & -8.8 & -8.7 & -8.8 & -8.9 & -8.8 \\
+WW19/3 Coll & -7.4 & -8.0 & -8.1 & -8.3 & -8.6 & -7.9 & -7.8 & -8.7 & -8.2 & -8.0 & -8.0 & -8.1 & -7.9 & -7.9 & -8.2 & -8.1 \\
+WW11/2 Ind2 & +0.8 & +0.9 & -0.9 & -0.8 & -0.8 & -0.6 & -0.8 & -0.8 & -0.7 & -1.0 & -0.5 & -0.7 & -0.7 & -0.6 & -0.5 & +0.8 \\
+WW11/2 Coll & -10.7 & -10.1 & -12.6 & -12.0 & -11.9 & -12.5 & -11.8 & -13.4 & -12.1 & -12.6 & -13.6 & -11.7 & -12.2 & -11.5 & -11.4 & -11.2 \\
+EE04/0 Coll & -20.2 & -16.5 & -16.8 & -16.5 & -16.4 & -16.5 & -16.1 & -16.3 & -21.4 & -16.7 & -14.8 & -14.5 & -15.1 & -19.7 & -19.0 & -19.6 \\
+EE01B/4 Ind2 (healthy) & +14.2 & +14.4 & +14.4 & +13.2 & +13.0 & +13.5 & +13.3 & +13.1 & +14.5 & +14.3 & +14.2 & +14.3 & +14.2 & +14.4 & +14.3 & +14.1 \\
+\bottomrule\end{tabular}\end{table}
+\end{landscape}
+
+
+\paragraph{Other things the baseline plots show.} The blocks just to the right of EE06/8
+(\chan{4320--4351} on Ind2 and \chan{9504--9535} on Coll) moved by about $-5$ and $+6$\,ADC
+between 12 July and 6 October 2026, across the summer shutdown, while EE06/8 itself did not.
+EE04/0 Coll's baseline moves with its noise: about $-16.5$\,ADC while noisy and $-20$\,ADC while
+normal. EE20B/3's baseline is $+6.0\pm0.3$\,ADC in every run, including the two without signal.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ped_neighbors_16runs.png}
+  \caption{Baseline per channel around each problem block (shaded), relative to the median of
+  the 4 blocks on each side, one line per run (colour = run date, dark = oldest).}
+  \label{fig:ped}
+\end{figure}
+
+\paragraph{Timeline.} Figure~\ref{fig:timeline} puts the database history, the DAQ software
+changes and all 16 runs on one time axis for every problem block. The bar is the v4r0 database
+status; hatched where v4r0 says dead but production releases still used v3r4 (good) until
+3 July 2026, so the block was not masked then. Markers are what the data show in each run
+(peak amplitude relative to the neighbours next to each marker); with 50 events a single run
+can move by $\pm0.2$--$0.3$, so one isolated marker is not a change of state. The right column
+is the number of the block's channels on the 29 October 2026 not-active list. Summary:
+\begin{itemize}
+  \item Bad in every run: EE06/8, WE10/7 (weak rather than fully dead), EW20B/8 channels 0--31
+        (DB good), WW01B/0 (flat).
+  \item Failed between 1 and 23 March 2026: EW18/7 and WE18/4, both halves.
+  \item Dead from 25 December 2025 to 25 October 2026, working before and after: WW11/2.
+  \item Failed between 25 October and 3 November 2026: WW05/4, both halves.
+  \item Fading through the year: WW19/3 Coll; WW19/3 Ind2 weak since 15 November 2025.
+  \item Intermittent with normal noise: EE20B/3 0--31 (no signal on 12 July and 3 November 2026).
+  \item Noisy: EE04/0 Coll (15 November 2025 -- 12 July 2026 and 25 October 2026), EE09/4 Ind2
+        (always).
+  \item DB-dead but working in every run: EW03/4 and EW20B/8 channels 32--63.
+  \item Only WW01B/0 is on the not-active list as a whole block; EW18/7 Coll has 2 listed channels.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{board_timeline_16runs.png}
+  \caption{Problem boards: channel-status database (bars) against what each of the 16 runs
+    shows (markers). Dotted purple lines: DAQ software changes.}
+  \label{fig:timeline}
+\end{figure}
+
+\section{Comparison with the list of not-active wires (29 October 2026)}
+\label{sec:known}
+
+The list of not-active TPC wires dated 29 October 2026 gives the current hardware
+understanding: unused corner-chimney slots, electrically isolated wires, cut or disconnected flat
+cables and channels that stopped responding. Its flange/slot/channel entries were mapped to
+channel numbers with the flange, board and local-channel columns of the channel-status database
+(\texttt{geo/make\_inactive\_list.py} $\rightarrow$ \texttt{geo/inactive\_channels\_20261029.csv}).
+Table~\ref{tab:known} lists the result.
+
+\begin{itemize}
+  \item \textbf{Unused slots.} The 512 mapped unused channels are all channels with no wires in
+        the geometry, so they were already excluded. Slot 8 of the eight top corner flanges
+        (01T, 20T) is not in the database and could not be mapped.
+  \item \textbf{Isolated and not-responding wires.} 63 isolated wires and 16 not-responding
+        channels are listed. 19 of them fall on channels the geometry treats as unwired and so
+        play no part here. Of the wired ones, 30 are marked good in the database (26 isolated,
+        4 not responding), another place where the database is out of date.
+  \item \textbf{Disconnected flat cable.} WW01B/0 32--63 is the one listed 32-channel cable
+        disconnection. It is exactly the block this analysis finds dead with low noise
+        ($0.34\times$ neighbours' RMS). Its noise is much lower than that of the signal-dead
+        boards ($0.7$--$0.9\times$), so those boards are not simply disconnected at the cable.
+  \item \textbf{Board failures not on the list.} None of the whole-board or half-board failures
+        found here is listed: EW18/7 (only its isolated wires 56 and 61), WE18/4, WW19/3, WW05/4,
+        EE20B/3 0--31 and EW20B/8 0--31.
+  \item \textbf{Single channels.} 24 of the 29 quiet single channels of Table~\ref{tab:single}
+        are isolated wires on the list.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Not-active TPC wires of 29 October 2026, mapped to channel numbers. ``Plane'' is from
+    the geometry (none = no wire there); ``DB'' is the channel-status database (IOV 12).
+    Local channels are the board's 0--63.}
+  \label{tab:known}
+  \begin{tabular}{lllll@{\hspace{12pt}}lllll}
+    \toprule
+    Flange/slot & Local ch & Channels & Plane & DB & Flange/slot & Local ch & Channels & Plane & DB \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Not used (corner chimneys); all on channels without wires}} \\
+    EE01B/0 & 0--31 & \chan{2368--2399} & none & disc. & EE01T/7 & 0--31 & \chan{1056--1087} & none & disc. \\
+    EE20B/0 & 0--31 & \chan{13792--13823} & none & disc. & EE20T/7 & 0--31 & \chan{2208--2239} & none & disc. \\
+    EW01B/0 & 0--31 & \chan{21888--21919} & none & disc. & EW01T/7 & 0--31 & \chan{14880--14911} & none & disc. \\
+    EW20B/0 & 0--31 & \chan{21856--21887} & none & disc. & EW20T/7 & 0--31 & \chan{16032--16063} & none & disc. \\
+    WE01B/0 & 0--31 & \chan{29952--29983} & none & disc. & WE01T/7 & 0--31 & \chan{28704--28735} & none & disc. \\
+    WE20B/0 & 0--31 & \chan{41440--41471} & none & disc. & WE20T/7 & 0--31 & \chan{29856--29887} & none & disc. \\
+    WW01B/0 & 0--31 & \chan{49536--49567} & none & disc. & WW01T/7 & 0--31 & \chan{42528--42559} & none & disc. \\
+    WW20B/0 & 0--31 & \chan{49472--49503} & none & disc. & WW20T/7 & 0--31 & \chan{43680--43711} & none & disc. \\
+    \multicolumn{10}{l}{Also slot 8, ch 0--63, of EE01T, EE20T, EW01T, EW20T, WE01T, WE20T, WW01T, WW20T: not in the database.} \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Not cabled}} \\
+    EW20T/6 & 17--31 & \chan{16017--16031} & Ind1 & dead & WW01B/0 & 32--63 & \chan{50080--50111} & Coll & dead \\
+    WE20M/0 & 36--42 & \chan{28804--28810} & Ind1 & dead & & & & & \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Electrically isolated}} \\
+    EE01B/6 & 9 & \chan{2806} & Ind2 & dead & EW01B/7 & 17 & \chan{21966} & none & disc. \\
+    EE02/0 & 23--24 & \chan{8071--8072} & none & disc. & EW01B/8 & 16 & \chan{21935} & none & disc. \\
+    EE02/5 & 41 & \chan{3062} & Ind2 & good & EW03/5 & 62--63 & \chan{22912--22913} & Coll & good \\
+    EE04/8 & 32, 50 & \chan{3725, 3743} & Ind2 & dead & EW08/0 & 34 & \chan{24221} & Coll & good \\
+    EE05/0 & 14--15 & \chan{8944--8945} & Coll & dead/good & EW13/0 & 32--33 & \chan{25662--25663} & Coll & dead/good \\
+    EE06/5 & 14--20 & \chan{9387--9393} & Coll & dead/good & EW16/7 & 36--37 & \chan{26746--26747} & Coll & good \\
+    EE06/7 & 57 & \chan{4262} & Ind2 & dead & EW18/4 & 32, 44 & \chan{27219, 27231} & Coll & dead \\
+    EE07/0 & 27--31 & \chan{9504--9508} & Coll & good & EW18/7 & 56, 61 & \chan{27298, 27303} & Coll & good \\
+    EE13/7 & 46 & \chan{6289} & Ind2 & dead & EW19/1 & 62 & \chan{27393} & Coll & good \\
+    EE20B/7 & 22 & \chan{13737} & none & disc. & EW19/4 & 39 & \chan{27512} & Coll & good \\
+    EE20B/8 & 15 & \chan{13776} & none & disc. & EW19/7 & 41, 45 & \chan{27602, 27606} & none & disc. \\
+    EE20T/0 & 29 & \chan{2013} & Ind1 & dead & EW19/8 & 39--40 & \chan{27639--27640} & none & disc. \\
+    EE20T/3 & 32, 36 & \chan{1824, 1828} & Ind1 & dead & WE02/0 & 7, 24 & \chan{35719, 35736} & none & disc. \\
+    EE20T/5 & 32, 34 & \chan{1888, 1890} & Ind1 & dead & WE20B/7 & 18 & \chan{41389} & none & disc. \\
+    WW01B/5 & 9 & \chan{49686} & Coll & good & WE20B/8 & 21 & \chan{41418} & none & disc. \\
+    WW01B/7 & 12 & \chan{49619} & none & disc. & WE20M/7 & 47, 50 & \chan{29039, 29042} & Ind1 & good \\
+    WW01B/8 & 11 & \chan{49588} & none & disc. & WW01M/5 & 35 & \chan{41660} & Ind1 & good \\
+    WW02/8 & 12 & \chan{44051} & Ind2 & dead & WW20T/0 & 63 & \chan{43231} & Ind1 & dead \\
+    WW19/8 & 39, 56 & \chan{55271, 55288} & none & disc. & WW20T/1 & 30 & \chan{43518} & Ind1 & dead \\
+    \midrule
+    \multicolumn{10}{l}{\textit{Not responding}} \\
+    EE05/5 & 33 & \chan{3934} & Ind2 & good & EW20T/5 & 57 & \chan{15737} & Ind1 & dead \\
+    EE15/7 & 12 & \chan{12051} & Coll & dead & WE01T/5 & 31 & \chan{28640} & Ind1 & lownoise \\
+    EW01M/6 & 51 & \chan{14028} & Ind1 & dead & WE06/2 & 27 & \chan{36932} & Coll & good \\
+    EW01T/0 & 60 & \chan{14403} & Ind1 & dead & WW01M/0 & 34 & \chan{41501} & Ind1 & lownoise \\
+    EW04/5 & 38 & \chan{23225} & Coll & dead & WW08/1 & 35 & \chan{51900} & Coll & dead \\
+    EW20B/1 & 63 & \chan{21823} & none & disc. & WW20B/6 & 16 & \chan{49039} & Ind2 & good \\
+    EW20M/0 & 50 & \chan{14994} & Ind1 & good & WW20B/8 & 63 & \chan{49216} & Ind2 & dead \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Titus wire number to channel number}
+\label{sec:titus}
+
+The Titus event display draws each TPC (EE, EW, WE, WW) as a row of \textbf{two panels}. They
+are the two LArSoft TPCs that make up one physical TPC, split at $z=0$: EE is cryostat 0
+TPCs 0 and 1, EW is cryostat 0 TPCs 2 and 3, WE is cryostat 1 TPCs 0 and 1, and WW is cryostat 1
+TPCs 2 and 3. The even TPC is the left panel. Each half has 1056 Induction~1 wires and 3064
+Induction~2 and 3064 Collection wires. In each half, the channel number is the half's first
+channel plus the local wire number $w$, with no gaps:
+\begin{equation*}
+  \text{channel} = \text{first channel of the half} + w .
+\end{equation*}
+This holds exactly for all 24 combinations of TPC half and plane in the LArSoft channel map
+(\path{geo/icarus_channelmap.txt}, icaruscode v10\_27\_00).
+
+\textbf{How Titus lays out a view} (from its source,
+\path{/exp/icarus/app/TITUS/gallery-framework/UserDev/EventDisplay/python}). Titus loads the same
+four-TPC LArSoft geometry and places every raw-digit channel with \texttt{ChannelToWire}, so it
+draws exactly the LArSoft wires. In its default ``split wire'' mode it then halves the TPC count:
+the \textbf{T} that Titus prints (0 or 1) is the physical TPC, with T~=~0 the east TPC (LArSoft
+TPCs 0 and 1, bottom row) and T~=~1 the west TPC (LArSoft TPCs 2 and 3, top row). Each view image
+is built as
+\begin{center}
+[left half: wires 0 to $N-1$] \quad [95 empty columns] \quad [right half: wires 0 to $N-1$],
+\end{center}
+with $N=3064$ for Induction~2 and Collection and $N=1056$ for Induction~1. The 95 columns are the
+display's ``cathode gap'': 6\,cm divided by 0.0629\,cm per tick (0.4\,$\mu$s ticks at
+0.15714\,cm/$\mu$s), truncated to an integer. Titus covers them with the white strip between the
+panels. The W in the Titus status bar is the column of this image, so:
+\begin{equation*}
+  \text{left panel: } w = \text{W}, \qquad \text{right panel: } w = \text{W} - (N + 95),
+\end{equation*}
+so the right panel starts at W~=~3159 (Induction~2, Collection) or W~=~1151 (Induction~1).
+528 channels per plane feed a wire in \emph{both} halves (the wires that cross $z=0$), so a
+block in that range appears twice, once in each panel.
+
+Two readout details: the \textbf{T} in the status bar next to W is the time tick, while the
+T in the single-wire waveform panel is the TPC. The \textbf{P} in that waveform panel is the
+view (0~=~H, 1~=~U, 2~=~V) for the east TPC. For the west TPC Titus swaps 0 and 1. That looks
+like a bug: it should swap U and V, 1 and 2. So P is unreliable on the top row.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Converting a Titus wire number W to a channel number. Left panel: channel = first
+  left channel + W. Right panel: channel = W + right-panel offset, where the offset already
+  includes the 95-column gap (right panel starts at W~=~3159, or 1151 for Induction~1). ``Mapping note'' is the single offset per plane in
+  \textit{TPC crates/wires mapping and EVD correspondence} (5 Feb 2025), which ignores the
+  split and the unwired channels at each end of a plane.}
+  \label{tab:titus}
+  \begin{tabular}{llcrrrrr}
+    \toprule
+    TPC & Plane & Titus & Left panel & Right panel & Right-panel & Shared by & Mapping \\
+        &       & view  & channels   & channels    & offset      & both halves & note \\
+    \midrule
+    EE & Ind1 & H & \chan{0--1055}      & \chan{1152--2207}   & 1     & none                & 0 \\
+       & Ind2 & U & \chan{2400--5463}   & \chan{4936--7999}   & 1777  & \chan{4936--5463}   & 2304 \\
+       & Coll & V & \chan{8128--11191}  & \chan{10664--13727} & 7505  & \chan{10664--11191} & 8064 \\
+    \midrule
+    EW & Ind1 & H & \chan{13824--14879} & \chan{14976--16031} & 13825 & none                & 13824 \\
+       & Ind2 & V & \chan{16192--19255} & \chan{18728--21791} & 15569 & \chan{18728--19255} & 16128 \\
+       & Coll & U & \chan{21984--25047} & \chan{24520--27583} & 21361 & \chan{24520--25047} & 21888 \\
+    \midrule
+    WE & Ind1 & H & \chan{27648--28703} & \chan{28800--29855} & 27649 & none                & 27648 \\
+       & Ind2 & U & \chan{30048--33111} & \chan{32584--35647} & 29425 & \chan{32584--33111} & 29952 \\
+       & Coll & V & \chan{35776--38839} & \chan{38312--41375} & 35153 & \chan{38312--38839} & 35712 \\
+    \midrule
+    WW & Ind1 & H & \chan{41472--42527} & \chan{42624--43679} & 41473 & none                & 41472 \\
+       & Ind2 & V & \chan{43840--46903} & \chan{46376--49439} & 43217 & \chan{46376--46903} & 43776 \\
+       & Coll & U & \chan{49632--52695} & \chan{52168--55231} & 49009 & \chan{52168--52695} & 49536 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two points differ from the mapping note.
+\begin{itemize}
+  \item \textbf{Offsets.} The first wired channel of each plane sits 64 or 96 channels above
+        the plane's first channel. For example, EE Induction~2 starts at \chan{2400}, not
+        \chan{2304}, so the note's left-panel offsets for Induction~2 and Collection are 64 or
+        96 too low. On the right panel the note's offset is 527 or 559 too high for
+        Induction~2 and Collection; for Induction~1 it is within one wire, which is why the
+        note found the H view needs no offset. Each plane has 5600 wired
+        channels, not 5760. The note's case of a wire on the WW U view at W~=~448--479 gives
+        \chan{50080--50111} with the offsets here. That is WW01B/0 32--63, the not-cabled block,
+        not WW01B/3 as the note says.
+  \item \textbf{Views.} U and V depend on the TPC: in the east TPCs (EE, WE) U is Induction~2 and
+        V is Collection; in the west TPCs (EW, WW) it is the other way round. This matches the
+        note's ``Channel mapping'' slide but not its two following slides. I checked it with the
+        flat stripes in the run 14912 screenshots: all 11 land on database-dead blocks only with
+        this assignment.
+\end{itemize}
+
+\path{geo/titus_overlay.py} applies this mapping. It draws the database-dead blocks, the
+stale flags and the newly bad blocks on a full-window Titus screenshot of view U or V.
+
+\section{Caveats and next steps}
+
+Each run is one file of 50 events (25 for 20 June), so these are snapshots on 16 dates rather
+than a full history: a change can be placed between two runs, not to a day. ``Newly bad''
+means ``marked good in the database but not working here''.
+
+\begin{itemize}
+  \item Check the e-log for 2--23 March 2026 (EW18/7 and WE18/4 failed together; the DAQ
+        v2\_0\_00 trial started on 19 March) and for 25 October--3 November 2026 (WW05/4 failed
+        and WW11/2 came back). Decoding a few runs inside each window would narrow it to days.
+  \item Check the e-log for WW11 between 15 November and 25 December 2025, when it failed.
+  \item Look at EE20B/3 0--31 run by run: it loses its signal in some runs with no change in
+        noise, unlike every other failing board.
+  \item Follow up the drop in Induction~1 pulse occupancy in the first two runs on DAQ
+        v2\_02\_00 (30 June and 12 July 2026; Fig.~\ref{fig:streams}).
+  \item The EE12 flange gap and the corrupted samples are specific to the files of runs 14311
+        and 14082; reprocessing other files of those runs would tell whether they are file or
+        run problems.
+  \item Run \texttt{block\_response.py} on run 14906, where the TITUS live displays showed
+        dark spots, and match the spots to blocks.
+  \item Extend the history to Run 4 (May 2025) and Run 2 (June 2023). Those files are on tape
+        only and need staging, which a standard user token cannot request.
+  \item Confirm the ``stale flag, working'' blocks with more events before setting them back
+        to good, since the decoder currently zeroes them. EW03/4 and EW20B/8 32--63 respond in
+        all 16 runs.
+  \item Ask the TPC electronics group to inspect the newly bad blocks (cabling, connectors,
+        wire bias for those half-boards).
+  \item Add a signal-response metric (block occupancy or neighbour correlation) to the online
+        DQM next to RMS.
+\end{itemize}
+
+\section{How to reproduce}
+
+Scripts are in \path{/exp/icarus/app/users/micarrig/runCo/test/} (\path{tools/} and one
+\path{wvfcheck_run<run>/} folder per run with its input file); decoded files and per-run
+statistics are in \path{/pnfs/icarus/persistent/users/micarrig/wvfcheck/wvfcheck_run<run>/};
+results, plots and this note are in \path{outputs/}. The \texttt{lar} and C++ steps run in the
+SL7 container with icaruscode v10\_27\_00 (e26:prof); the Python scripts run on the host with
+numpy, matplotlib and uproot. \path{run_all_decodes.sh} and \path{run_all_stats.sh} run steps
+1--5 and 11 for a list of runs (\path{tools/run_decode.sh}, \path{tools/run_stats.sh}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{lp{4.2cm}p{9.2cm}}
+    \toprule
+    Step & File & What it does \\
+    \midrule
+    1 & \texttt{decode\_tpc\_wvf.fcl} & TPC decoder only; keeps raw and filtered RawDigits. The
+        stage0 driver sets \texttt{maxEvents: 10}, so pass \texttt{-n -1}. \\
+    2 & \texttt{wvf\_stats.cc} (\texttt{build.sh}) & Per-channel, per-event RMS, truncated RMS
+        and peak amplitude $\rightarrow$ \texttt{wvf\_stats\_run14907.root} \\
+    3 & \texttt{summarize.py} & RMS and amplitude tables and plots per TPC and plane \\
+    4 & \texttt{bad\_channels.py} & Comparison with the channel-status database $\rightarrow$
+        \texttt{bad\_channels.csv}/\texttt{.txt} \\
+    5 & \texttt{block\_response.py} & 32-channel signal-response test $\rightarrow$
+        \texttt{block\_response.txt} \\
+    6 & \texttt{dump\_event.cc}, \texttt{event\_display.py} & Full event displays with bad
+        channels boxed \\
+    7 & \texttt{track\_crossings.py} & Fig.~\ref{fig:crossings} \\
+    8 & \texttt{amp\_vs\_rms.py} & Amplitude / RMS cross-check across runs \\
+    9 & \path{geo/make_inactive_list.py} & Not-active wire list $\rightarrow$
+        \path{geo/inactive_channels_20261029.csv}; pass it to steps 5 and 8 with
+        \texttt{-{}-exclude=} \\
+    10 & \path{geo/titus_overlay.py} & Boxes for database and analysis regions on a Titus
+        screenshot (Section~\ref{sec:titus}) \\
+    11 & \texttt{ped\_stats.cc} (\texttt{build\_ped.sh}) & Per-channel, per-event stored pedestal
+        and RMS (raw and filtered) $\rightarrow$ \texttt{ped\_run*.root} in each run directory \\
+    12 & \texttt{ped\_timeline.py} & All runs on persistent: Tables~\ref{tab:time}, \ref{tab:change}
+        (numbers) and \ref{tab:ped}, Figs.~\ref{fig:ped} and \ref{fig:timeline} $\rightarrow$
+        \path{outputs/comparison/boards/} (\path{board_scores.txt}, \path{ped_neighbors.csv}) \\
+    13 & \texttt{compare\_runs.py} & Whole-detector metrics per run, Fig.~\ref{fig:streams}
+        $\rightarrow$ \path{outputs/comparison/} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The channel map is \texttt{geo/chan\_plane.txt}, made with
+\texttt{dump\_icarus\_channelmap.fcl}. Per-run outputs are in \path{outputs/runs/run<run>/}.
+
+\end{document}

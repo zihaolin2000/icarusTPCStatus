@@ -1,0 +1,45 @@
+Run 14888, 50 events, raw (pedestal-subtracted) waveforms; DB tpc_channelstatus_data tag v4r0, IOV 12
+observed: quiet = trunc RMS < 0.3x, noisy = > 2.0x the TPC/plane median of DB-good channels
+
+== KNOWN BAD (in DB, non-good status): 445 channels
+  EE Ind1  db=dead         observed=noisy   n=4    1796, 1824, 1830, 1889
+  EE Ind1  db=dead         observed=normal  n=9    167, 1795, 1826, 1858, 1860, 1887, 1891-1892, 1922
+  EE Ind1  db=dead         observed=quiet   n=4    1828, 1888, 1890, 2013
+  EE Ind2  db=dead         observed=normal  n=36   2525, 3355, 4288-4319, 5572, 7402
+  EE Ind2  db=dead         observed=quiet   n=5    2806, 3725, 3743, 4262, 6289
+  EE Coll  db=dead         observed=normal  n=40   8523-8527, 8945, 9180, 9472-9503, 12051
+  EE Coll  db=dead         observed=quiet   n=2    9387, 9391
+  EE Coll  db=lownoise     observed=normal  n=1    9664
+  EW Ind1  db=dead         observed=normal  n=1    15307
+  EW Ind1  db=dead         observed=quiet   n=18   14028, 14403, 15737, 16017-16031
+  EW Ind2  db=dead         observed=normal  n=69   16544-16575, 16937, 17201, 18132, 18609, 19580, 21568-21599
+  EW Coll  db=dead         observed=normal  n=4    23457, 23984-23985, 27335
+  EW Coll  db=dead         observed=quiet   n=4    23225, 25662, 27219, 27231
+  WE Ind1  db=dead         observed=normal  n=1    27967
+  WE Ind1  db=dead         observed=quiet   n=7    28804-28810
+  WE Ind1  db=lownoise     observed=normal  n=1    28640
+  WE Ind2  db=dead         observed=normal  n=37   30705, 31316-31317, 31726, 33056-33087, 34220
+  WE Ind2  db=disconnected observed=normal  n=32   30496-30527
+  WE Coll  db=dead         observed=normal  n=33   38240-38271, 38294
+  WW Ind1  db=dead         observed=quiet   n=3    42851, 43231, 43518
+  WW Ind1  db=lownoise     observed=normal  n=1    41501
+  WW Ind2  db=dead         observed=normal  n=34   46432-46463, 47914, 49216
+  WW Ind2  db=dead         observed=quiet   n=1    44051
+  WW Coll  db=dead         observed=normal  n=66   50080-50111, 50673, 51900, 52768-52799
+  WW Coll  db=disconnected observed=normal  n=32   49792-49823
+
+== NEW (DB says good, but quiet/noisy here): 35 channels
+  EE Ind1  db=good         observed=noisy   n=2    1827, 1829
+  EE Ind2  db=good         observed=quiet   n=2    3062, 4350
+  EE Coll  db=good         observed=noisy   n=8    8641-8645, 8647-8649
+  EE Coll  db=good         observed=quiet   n=6    8944, 9504-9508
+  EW Ind1  db=good         observed=quiet   n=1    16007
+  EW Ind2  db=good         observed=noisy   n=1    21367
+  EW Coll  db=good         observed=noisy   n=3    27040, 27070-27071
+  EW Coll  db=good         observed=quiet   n=8    22912-22913, 24221, 25663, 26746-26747, 27393, 27512
+  WE Ind1  db=good         observed=quiet   n=2    29039, 29042
+  WW Ind1  db=good         observed=quiet   n=1    41660
+  WW Coll  db=good         observed=quiet   n=1    49686
+
+Known bad, DB status x observed: {('dead', 'normal'): 330, ('dead', 'noisy'): 4, ('dead', 'quiet'): 44, ('lownoise', 'normal'): 3, ('disconnected', 'normal'): 64}
+New, observed: {'noisy': 14, 'quiet': 21}

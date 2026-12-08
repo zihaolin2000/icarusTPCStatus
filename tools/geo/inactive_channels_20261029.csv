@@ -1,0 +1,644 @@
+channel,flange,slot,localchannel,category,plane,db_status
+1056,EE01T,7,31,not used (corner chimney),-1,disconnected
+1057,EE01T,7,30,not used (corner chimney),-1,disconnected
+1058,EE01T,7,29,not used (corner chimney),-1,disconnected
+1059,EE01T,7,28,not used (corner chimney),-1,disconnected
+1060,EE01T,7,27,not used (corner chimney),-1,disconnected
+1061,EE01T,7,26,not used (corner chimney),-1,disconnected
+1062,EE01T,7,25,not used (corner chimney),-1,disconnected
+1063,EE01T,7,24,not used (corner chimney),-1,disconnected
+1064,EE01T,7,23,not used (corner chimney),-1,disconnected
+1065,EE01T,7,22,not used (corner chimney),-1,disconnected
+1066,EE01T,7,21,not used (corner chimney),-1,disconnected
+1067,EE01T,7,20,not used (corner chimney),-1,disconnected
+1068,EE01T,7,19,not used (corner chimney),-1,disconnected
+1069,EE01T,7,18,not used (corner chimney),-1,disconnected
+1070,EE01T,7,17,not used (corner chimney),-1,disconnected
+1071,EE01T,7,16,not used (corner chimney),-1,disconnected
+1072,EE01T,7,15,not used (corner chimney),-1,disconnected
+1073,EE01T,7,14,not used (corner chimney),-1,disconnected
+1074,EE01T,7,13,not used (corner chimney),-1,disconnected
+1075,EE01T,7,12,not used (corner chimney),-1,disconnected
+1076,EE01T,7,11,not used (corner chimney),-1,disconnected
+1077,EE01T,7,10,not used (corner chimney),-1,disconnected
+1078,EE01T,7,9,not used (corner chimney),-1,disconnected
+1079,EE01T,7,8,not used (corner chimney),-1,disconnected
+1080,EE01T,7,7,not used (corner chimney),-1,disconnected
+1081,EE01T,7,6,not used (corner chimney),-1,disconnected
+1082,EE01T,7,5,not used (corner chimney),-1,disconnected
+1083,EE01T,7,4,not used (corner chimney),-1,disconnected
+1084,EE01T,7,3,not used (corner chimney),-1,disconnected
+1085,EE01T,7,2,not used (corner chimney),-1,disconnected
+1086,EE01T,7,1,not used (corner chimney),-1,disconnected
+1087,EE01T,7,0,not used (corner chimney),-1,disconnected
+1824,EE20T,3,32,isolated,0,dead
+1828,EE20T,3,36,isolated,0,dead
+1888,EE20T,5,32,isolated,0,dead
+1890,EE20T,5,34,isolated,0,dead
+2013,EE20T,0,29,isolated,0,dead
+2208,EE20T,7,0,not used (corner chimney),-1,disconnected
+2209,EE20T,7,1,not used (corner chimney),-1,disconnected
+2210,EE20T,7,2,not used (corner chimney),-1,disconnected
+2211,EE20T,7,3,not used (corner chimney),-1,disconnected
+2212,EE20T,7,4,not used (corner chimney),-1,disconnected
+2213,EE20T,7,5,not used (corner chimney),-1,disconnected
+2214,EE20T,7,6,not used (corner chimney),-1,disconnected
+2215,EE20T,7,7,not used (corner chimney),-1,disconnected
+2216,EE20T,7,8,not used (corner chimney),-1,disconnected
+2217,EE20T,7,9,not used (corner chimney),-1,disconnected
+2218,EE20T,7,10,not used (corner chimney),-1,disconnected
+2219,EE20T,7,11,not used (corner chimney),-1,disconnected
+2220,EE20T,7,12,not used (corner chimney),-1,disconnected
+2221,EE20T,7,13,not used (corner chimney),-1,disconnected
+2222,EE20T,7,14,not used (corner chimney),-1,disconnected
+2223,EE20T,7,15,not used (corner chimney),-1,disconnected
+2224,EE20T,7,16,not used (corner chimney),-1,disconnected
+2225,EE20T,7,17,not used (corner chimney),-1,disconnected
+2226,EE20T,7,18,not used (corner chimney),-1,disconnected
+2227,EE20T,7,19,not used (corner chimney),-1,disconnected
+2228,EE20T,7,20,not used (corner chimney),-1,disconnected
+2229,EE20T,7,21,not used (corner chimney),-1,disconnected
+2230,EE20T,7,22,not used (corner chimney),-1,disconnected
+2231,EE20T,7,23,not used (corner chimney),-1,disconnected
+2232,EE20T,7,24,not used (corner chimney),-1,disconnected
+2233,EE20T,7,25,not used (corner chimney),-1,disconnected
+2234,EE20T,7,26,not used (corner chimney),-1,disconnected
+2235,EE20T,7,27,not used (corner chimney),-1,disconnected
+2236,EE20T,7,28,not used (corner chimney),-1,disconnected
+2237,EE20T,7,29,not used (corner chimney),-1,disconnected
+2238,EE20T,7,30,not used (corner chimney),-1,disconnected
+2239,EE20T,7,31,not used (corner chimney),-1,disconnected
+2368,EE01B,0,31,not used (corner chimney),-1,disconnected
+2369,EE01B,0,30,not used (corner chimney),-1,disconnected
+2370,EE01B,0,29,not used (corner chimney),-1,disconnected
+2371,EE01B,0,28,not used (corner chimney),-1,disconnected
+2372,EE01B,0,27,not used (corner chimney),-1,disconnected
+2373,EE01B,0,26,not used (corner chimney),-1,disconnected
+2374,EE01B,0,25,not used (corner chimney),-1,disconnected
+2375,EE01B,0,24,not used (corner chimney),-1,disconnected
+2376,EE01B,0,23,not used (corner chimney),-1,disconnected
+2377,EE01B,0,22,not used (corner chimney),-1,disconnected
+2378,EE01B,0,21,not used (corner chimney),-1,disconnected
+2379,EE01B,0,20,not used (corner chimney),-1,disconnected
+2380,EE01B,0,19,not used (corner chimney),-1,disconnected
+2381,EE01B,0,18,not used (corner chimney),-1,disconnected
+2382,EE01B,0,17,not used (corner chimney),-1,disconnected
+2383,EE01B,0,16,not used (corner chimney),-1,disconnected
+2384,EE01B,0,15,not used (corner chimney),-1,disconnected
+2385,EE01B,0,14,not used (corner chimney),-1,disconnected
+2386,EE01B,0,13,not used (corner chimney),-1,disconnected
+2387,EE01B,0,12,not used (corner chimney),-1,disconnected
+2388,EE01B,0,11,not used (corner chimney),-1,disconnected
+2389,EE01B,0,10,not used (corner chimney),-1,disconnected
+2390,EE01B,0,9,not used (corner chimney),-1,disconnected
+2391,EE01B,0,8,not used (corner chimney),-1,disconnected
+2392,EE01B,0,7,not used (corner chimney),-1,disconnected
+2393,EE01B,0,6,not used (corner chimney),-1,disconnected
+2394,EE01B,0,5,not used (corner chimney),-1,disconnected
+2395,EE01B,0,4,not used (corner chimney),-1,disconnected
+2396,EE01B,0,3,not used (corner chimney),-1,disconnected
+2397,EE01B,0,2,not used (corner chimney),-1,disconnected
+2398,EE01B,0,1,not used (corner chimney),-1,disconnected
+2399,EE01B,0,0,not used (corner chimney),-1,disconnected
+2806,EE01B,6,9,isolated,1,dead
+3062,EE02,5,41,isolated,1,good
+3725,EE04,8,50,isolated,1,dead
+3743,EE04,8,32,isolated,1,dead
+3934,EE05,5,33,not responding,1,good
+4262,EE06,7,57,isolated,1,dead
+6289,EE13,7,46,isolated,1,dead
+8071,EE02,0,24,isolated,-1,disconnected
+8072,EE02,0,23,isolated,-1,disconnected
+8944,EE05,0,15,isolated,2,good
+8945,EE05,0,14,isolated,2,dead
+9387,EE06,5,20,isolated,2,dead
+9388,EE06,5,19,isolated,2,good
+9389,EE06,5,18,isolated,2,good
+9390,EE06,5,17,isolated,2,good
+9391,EE06,5,16,isolated,2,dead
+9392,EE06,5,15,isolated,2,good
+9393,EE06,5,14,isolated,2,good
+9504,EE07,0,31,isolated,2,good
+9505,EE07,0,30,isolated,2,good
+9506,EE07,0,29,isolated,2,good
+9507,EE07,0,28,isolated,2,good
+9508,EE07,0,27,isolated,2,good
+12051,EE15,7,12,not responding,2,dead
+13737,EE20B,7,22,isolated,-1,disconnected
+13776,EE20B,8,15,isolated,-1,disconnected
+13792,EE20B,0,31,not used (corner chimney),-1,disconnected
+13793,EE20B,0,30,not used (corner chimney),-1,disconnected
+13794,EE20B,0,29,not used (corner chimney),-1,disconnected
+13795,EE20B,0,28,not used (corner chimney),-1,disconnected
+13796,EE20B,0,27,not used (corner chimney),-1,disconnected
+13797,EE20B,0,26,not used (corner chimney),-1,disconnected
+13798,EE20B,0,25,not used (corner chimney),-1,disconnected
+13799,EE20B,0,24,not used (corner chimney),-1,disconnected
+13800,EE20B,0,23,not used (corner chimney),-1,disconnected
+13801,EE20B,0,22,not used (corner chimney),-1,disconnected
+13802,EE20B,0,21,not used (corner chimney),-1,disconnected
+13803,EE20B,0,20,not used (corner chimney),-1,disconnected
+13804,EE20B,0,19,not used (corner chimney),-1,disconnected
+13805,EE20B,0,18,not used (corner chimney),-1,disconnected
+13806,EE20B,0,17,not used (corner chimney),-1,disconnected
+13807,EE20B,0,16,not used (corner chimney),-1,disconnected
+13808,EE20B,0,15,not used (corner chimney),-1,disconnected
+13809,EE20B,0,14,not used (corner chimney),-1,disconnected
+13810,EE20B,0,13,not used (corner chimney),-1,disconnected
+13811,EE20B,0,12,not used (corner chimney),-1,disconnected
+13812,EE20B,0,11,not used (corner chimney),-1,disconnected
+13813,EE20B,0,10,not used (corner chimney),-1,disconnected
+13814,EE20B,0,9,not used (corner chimney),-1,disconnected
+13815,EE20B,0,8,not used (corner chimney),-1,disconnected
+13816,EE20B,0,7,not used (corner chimney),-1,disconnected
+13817,EE20B,0,6,not used (corner chimney),-1,disconnected
+13818,EE20B,0,5,not used (corner chimney),-1,disconnected
+13819,EE20B,0,4,not used (corner chimney),-1,disconnected
+13820,EE20B,0,3,not used (corner chimney),-1,disconnected
+13821,EE20B,0,2,not used (corner chimney),-1,disconnected
+13822,EE20B,0,1,not used (corner chimney),-1,disconnected
+13823,EE20B,0,0,not used (corner chimney),-1,disconnected
+14028,EW01M,6,51,not responding,0,dead
+14403,EW01T,0,60,not responding,0,dead
+14880,EW01T,7,31,not used (corner chimney),-1,disconnected
+14881,EW01T,7,30,not used (corner chimney),-1,disconnected
+14882,EW01T,7,29,not used (corner chimney),-1,disconnected
+14883,EW01T,7,28,not used (corner chimney),-1,disconnected
+14884,EW01T,7,27,not used (corner chimney),-1,disconnected
+14885,EW01T,7,26,not used (corner chimney),-1,disconnected
+14886,EW01T,7,25,not used (corner chimney),-1,disconnected
+14887,EW01T,7,24,not used (corner chimney),-1,disconnected
+14888,EW01T,7,23,not used (corner chimney),-1,disconnected
+14889,EW01T,7,22,not used (corner chimney),-1,disconnected
+14890,EW01T,7,21,not used (corner chimney),-1,disconnected
+14891,EW01T,7,20,not used (corner chimney),-1,disconnected
+14892,EW01T,7,19,not used (corner chimney),-1,disconnected
+14893,EW01T,7,18,not used (corner chimney),-1,disconnected
+14894,EW01T,7,17,not used (corner chimney),-1,disconnected
+14895,EW01T,7,16,not used (corner chimney),-1,disconnected
+14896,EW01T,7,15,not used (corner chimney),-1,disconnected
+14897,EW01T,7,14,not used (corner chimney),-1,disconnected
+14898,EW01T,7,13,not used (corner chimney),-1,disconnected
+14899,EW01T,7,12,not used (corner chimney),-1,disconnected
+14900,EW01T,7,11,not used (corner chimney),-1,disconnected
+14901,EW01T,7,10,not used (corner chimney),-1,disconnected
+14902,EW01T,7,9,not used (corner chimney),-1,disconnected
+14903,EW01T,7,8,not used (corner chimney),-1,disconnected
+14904,EW01T,7,7,not used (corner chimney),-1,disconnected
+14905,EW01T,7,6,not used (corner chimney),-1,disconnected
+14906,EW01T,7,5,not used (corner chimney),-1,disconnected
+14907,EW01T,7,4,not used (corner chimney),-1,disconnected
+14908,EW01T,7,3,not used (corner chimney),-1,disconnected
+14909,EW01T,7,2,not used (corner chimney),-1,disconnected
+14910,EW01T,7,1,not used (corner chimney),-1,disconnected
+14911,EW01T,7,0,not used (corner chimney),-1,disconnected
+14994,EW20M,0,50,not responding,0,good
+15737,EW20T,5,57,not responding,0,dead
+16017,EW20T,6,17,not cabled,0,dead
+16018,EW20T,6,18,not cabled,0,dead
+16019,EW20T,6,19,not cabled,0,dead
+16020,EW20T,6,20,not cabled,0,dead
+16021,EW20T,6,21,not cabled,0,dead
+16022,EW20T,6,22,not cabled,0,dead
+16023,EW20T,6,23,not cabled,0,dead
+16024,EW20T,6,24,not cabled,0,dead
+16025,EW20T,6,25,not cabled,0,dead
+16026,EW20T,6,26,not cabled,0,dead
+16027,EW20T,6,27,not cabled,0,dead
+16028,EW20T,6,28,not cabled,0,dead
+16029,EW20T,6,29,not cabled,0,dead
+16030,EW20T,6,30,not cabled,0,dead
+16031,EW20T,6,31,not cabled,0,dead
+16032,EW20T,7,0,not used (corner chimney),-1,disconnected
+16033,EW20T,7,1,not used (corner chimney),-1,disconnected
+16034,EW20T,7,2,not used (corner chimney),-1,disconnected
+16035,EW20T,7,3,not used (corner chimney),-1,disconnected
+16036,EW20T,7,4,not used (corner chimney),-1,disconnected
+16037,EW20T,7,5,not used (corner chimney),-1,disconnected
+16038,EW20T,7,6,not used (corner chimney),-1,disconnected
+16039,EW20T,7,7,not used (corner chimney),-1,disconnected
+16040,EW20T,7,8,not used (corner chimney),-1,disconnected
+16041,EW20T,7,9,not used (corner chimney),-1,disconnected
+16042,EW20T,7,10,not used (corner chimney),-1,disconnected
+16043,EW20T,7,11,not used (corner chimney),-1,disconnected
+16044,EW20T,7,12,not used (corner chimney),-1,disconnected
+16045,EW20T,7,13,not used (corner chimney),-1,disconnected
+16046,EW20T,7,14,not used (corner chimney),-1,disconnected
+16047,EW20T,7,15,not used (corner chimney),-1,disconnected
+16048,EW20T,7,16,not used (corner chimney),-1,disconnected
+16049,EW20T,7,17,not used (corner chimney),-1,disconnected
+16050,EW20T,7,18,not used (corner chimney),-1,disconnected
+16051,EW20T,7,19,not used (corner chimney),-1,disconnected
+16052,EW20T,7,20,not used (corner chimney),-1,disconnected
+16053,EW20T,7,21,not used (corner chimney),-1,disconnected
+16054,EW20T,7,22,not used (corner chimney),-1,disconnected
+16055,EW20T,7,23,not used (corner chimney),-1,disconnected
+16056,EW20T,7,24,not used (corner chimney),-1,disconnected
+16057,EW20T,7,25,not used (corner chimney),-1,disconnected
+16058,EW20T,7,26,not used (corner chimney),-1,disconnected
+16059,EW20T,7,27,not used (corner chimney),-1,disconnected
+16060,EW20T,7,28,not used (corner chimney),-1,disconnected
+16061,EW20T,7,29,not used (corner chimney),-1,disconnected
+16062,EW20T,7,30,not used (corner chimney),-1,disconnected
+16063,EW20T,7,31,not used (corner chimney),-1,disconnected
+21823,EW20B,1,63,not responding,-1,disconnected
+21856,EW20B,0,0,not used (corner chimney),-1,disconnected
+21857,EW20B,0,1,not used (corner chimney),-1,disconnected
+21858,EW20B,0,2,not used (corner chimney),-1,disconnected
+21859,EW20B,0,3,not used (corner chimney),-1,disconnected
+21860,EW20B,0,4,not used (corner chimney),-1,disconnected
+21861,EW20B,0,5,not used (corner chimney),-1,disconnected
+21862,EW20B,0,6,not used (corner chimney),-1,disconnected
+21863,EW20B,0,7,not used (corner chimney),-1,disconnected
+21864,EW20B,0,8,not used (corner chimney),-1,disconnected
+21865,EW20B,0,9,not used (corner chimney),-1,disconnected
+21866,EW20B,0,10,not used (corner chimney),-1,disconnected
+21867,EW20B,0,11,not used (corner chimney),-1,disconnected
+21868,EW20B,0,12,not used (corner chimney),-1,disconnected
+21869,EW20B,0,13,not used (corner chimney),-1,disconnected
+21870,EW20B,0,14,not used (corner chimney),-1,disconnected
+21871,EW20B,0,15,not used (corner chimney),-1,disconnected
+21872,EW20B,0,16,not used (corner chimney),-1,disconnected
+21873,EW20B,0,17,not used (corner chimney),-1,disconnected
+21874,EW20B,0,18,not used (corner chimney),-1,disconnected
+21875,EW20B,0,19,not used (corner chimney),-1,disconnected
+21876,EW20B,0,20,not used (corner chimney),-1,disconnected
+21877,EW20B,0,21,not used (corner chimney),-1,disconnected
+21878,EW20B,0,22,not used (corner chimney),-1,disconnected
+21879,EW20B,0,23,not used (corner chimney),-1,disconnected
+21880,EW20B,0,24,not used (corner chimney),-1,disconnected
+21881,EW20B,0,25,not used (corner chimney),-1,disconnected
+21882,EW20B,0,26,not used (corner chimney),-1,disconnected
+21883,EW20B,0,27,not used (corner chimney),-1,disconnected
+21884,EW20B,0,28,not used (corner chimney),-1,disconnected
+21885,EW20B,0,29,not used (corner chimney),-1,disconnected
+21886,EW20B,0,30,not used (corner chimney),-1,disconnected
+21887,EW20B,0,31,not used (corner chimney),-1,disconnected
+21888,EW01B,0,31,not used (corner chimney),-1,disconnected
+21889,EW01B,0,30,not used (corner chimney),-1,disconnected
+21890,EW01B,0,29,not used (corner chimney),-1,disconnected
+21891,EW01B,0,28,not used (corner chimney),-1,disconnected
+21892,EW01B,0,27,not used (corner chimney),-1,disconnected
+21893,EW01B,0,26,not used (corner chimney),-1,disconnected
+21894,EW01B,0,25,not used (corner chimney),-1,disconnected
+21895,EW01B,0,24,not used (corner chimney),-1,disconnected
+21896,EW01B,0,23,not used (corner chimney),-1,disconnected
+21897,EW01B,0,22,not used (corner chimney),-1,disconnected
+21898,EW01B,0,21,not used (corner chimney),-1,disconnected
+21899,EW01B,0,20,not used (corner chimney),-1,disconnected
+21900,EW01B,0,19,not used (corner chimney),-1,disconnected
+21901,EW01B,0,18,not used (corner chimney),-1,disconnected
+21902,EW01B,0,17,not used (corner chimney),-1,disconnected
+21903,EW01B,0,16,not used (corner chimney),-1,disconnected
+21904,EW01B,0,15,not used (corner chimney),-1,disconnected
+21905,EW01B,0,14,not used (corner chimney),-1,disconnected
+21906,EW01B,0,13,not used (corner chimney),-1,disconnected
+21907,EW01B,0,12,not used (corner chimney),-1,disconnected
+21908,EW01B,0,11,not used (corner chimney),-1,disconnected
+21909,EW01B,0,10,not used (corner chimney),-1,disconnected
+21910,EW01B,0,9,not used (corner chimney),-1,disconnected
+21911,EW01B,0,8,not used (corner chimney),-1,disconnected
+21912,EW01B,0,7,not used (corner chimney),-1,disconnected
+21913,EW01B,0,6,not used (corner chimney),-1,disconnected
+21914,EW01B,0,5,not used (corner chimney),-1,disconnected
+21915,EW01B,0,4,not used (corner chimney),-1,disconnected
+21916,EW01B,0,3,not used (corner chimney),-1,disconnected
+21917,EW01B,0,2,not used (corner chimney),-1,disconnected
+21918,EW01B,0,1,not used (corner chimney),-1,disconnected
+21919,EW01B,0,0,not used (corner chimney),-1,disconnected
+21935,EW01B,8,16,isolated,-1,disconnected
+21966,EW01B,7,17,isolated,-1,disconnected
+22912,EW03,5,63,isolated,2,good
+22913,EW03,5,62,isolated,2,good
+23225,EW04,5,38,not responding,2,dead
+24221,EW08,0,34,isolated,2,good
+25662,EW13,0,33,isolated,2,dead
+25663,EW13,0,32,isolated,2,good
+26746,EW16,7,37,isolated,2,good
+26747,EW16,7,36,isolated,2,good
+27219,EW18,4,44,isolated,2,dead
+27231,EW18,4,32,isolated,2,dead
+27298,EW18,7,61,isolated,2,good
+27303,EW18,7,56,isolated,2,good
+27393,EW19,1,62,isolated,2,good
+27512,EW19,4,39,isolated,2,good
+27602,EW19,7,45,isolated,-1,disconnected
+27606,EW19,7,41,isolated,-1,disconnected
+27639,EW19,8,40,isolated,-1,disconnected
+27640,EW19,8,39,isolated,-1,disconnected
+28640,WE01T,5,31,not responding,0,lownoise
+28704,WE01T,7,31,not used (corner chimney),-1,disconnected
+28705,WE01T,7,30,not used (corner chimney),-1,disconnected
+28706,WE01T,7,29,not used (corner chimney),-1,disconnected
+28707,WE01T,7,28,not used (corner chimney),-1,disconnected
+28708,WE01T,7,27,not used (corner chimney),-1,disconnected
+28709,WE01T,7,26,not used (corner chimney),-1,disconnected
+28710,WE01T,7,25,not used (corner chimney),-1,disconnected
+28711,WE01T,7,24,not used (corner chimney),-1,disconnected
+28712,WE01T,7,23,not used (corner chimney),-1,disconnected
+28713,WE01T,7,22,not used (corner chimney),-1,disconnected
+28714,WE01T,7,21,not used (corner chimney),-1,disconnected
+28715,WE01T,7,20,not used (corner chimney),-1,disconnected
+28716,WE01T,7,19,not used (corner chimney),-1,disconnected
+28717,WE01T,7,18,not used (corner chimney),-1,disconnected
+28718,WE01T,7,17,not used (corner chimney),-1,disconnected
+28719,WE01T,7,16,not used (corner chimney),-1,disconnected
+28720,WE01T,7,15,not used (corner chimney),-1,disconnected
+28721,WE01T,7,14,not used (corner chimney),-1,disconnected
+28722,WE01T,7,13,not used (corner chimney),-1,disconnected
+28723,WE01T,7,12,not used (corner chimney),-1,disconnected
+28724,WE01T,7,11,not used (corner chimney),-1,disconnected
+28725,WE01T,7,10,not used (corner chimney),-1,disconnected
+28726,WE01T,7,9,not used (corner chimney),-1,disconnected
+28727,WE01T,7,8,not used (corner chimney),-1,disconnected
+28728,WE01T,7,7,not used (corner chimney),-1,disconnected
+28729,WE01T,7,6,not used (corner chimney),-1,disconnected
+28730,WE01T,7,5,not used (corner chimney),-1,disconnected
+28731,WE01T,7,4,not used (corner chimney),-1,disconnected
+28732,WE01T,7,3,not used (corner chimney),-1,disconnected
+28733,WE01T,7,2,not used (corner chimney),-1,disconnected
+28734,WE01T,7,1,not used (corner chimney),-1,disconnected
+28735,WE01T,7,0,not used (corner chimney),-1,disconnected
+28804,WE20M,0,36,not cabled,0,dead
+28805,WE20M,0,37,not cabled,0,dead
+28806,WE20M,0,38,not cabled,0,dead
+28807,WE20M,0,39,not cabled,0,dead
+28808,WE20M,0,40,not cabled,0,dead
+28809,WE20M,0,41,not cabled,0,dead
+28810,WE20M,0,42,not cabled,0,dead
+29039,WE20M,7,47,isolated,0,good
+29042,WE20M,7,50,isolated,0,good
+29856,WE20T,7,0,not used (corner chimney),-1,disconnected
+29857,WE20T,7,1,not used (corner chimney),-1,disconnected
+29858,WE20T,7,2,not used (corner chimney),-1,disconnected
+29859,WE20T,7,3,not used (corner chimney),-1,disconnected
+29860,WE20T,7,4,not used (corner chimney),-1,disconnected
+29861,WE20T,7,5,not used (corner chimney),-1,disconnected
+29862,WE20T,7,6,not used (corner chimney),-1,disconnected
+29863,WE20T,7,7,not used (corner chimney),-1,disconnected
+29864,WE20T,7,8,not used (corner chimney),-1,disconnected
+29865,WE20T,7,9,not used (corner chimney),-1,disconnected
+29866,WE20T,7,10,not used (corner chimney),-1,disconnected
+29867,WE20T,7,11,not used (corner chimney),-1,disconnected
+29868,WE20T,7,12,not used (corner chimney),-1,disconnected
+29869,WE20T,7,13,not used (corner chimney),-1,disconnected
+29870,WE20T,7,14,not used (corner chimney),-1,disconnected
+29871,WE20T,7,15,not used (corner chimney),-1,disconnected
+29872,WE20T,7,16,not used (corner chimney),-1,disconnected
+29873,WE20T,7,17,not used (corner chimney),-1,disconnected
+29874,WE20T,7,18,not used (corner chimney),-1,disconnected
+29875,WE20T,7,19,not used (corner chimney),-1,disconnected
+29876,WE20T,7,20,not used (corner chimney),-1,disconnected
+29877,WE20T,7,21,not used (corner chimney),-1,disconnected
+29878,WE20T,7,22,not used (corner chimney),-1,disconnected
+29879,WE20T,7,23,not used (corner chimney),-1,disconnected
+29880,WE20T,7,24,not used (corner chimney),-1,disconnected
+29881,WE20T,7,25,not used (corner chimney),-1,disconnected
+29882,WE20T,7,26,not used (corner chimney),-1,disconnected
+29883,WE20T,7,27,not used (corner chimney),-1,disconnected
+29884,WE20T,7,28,not used (corner chimney),-1,disconnected
+29885,WE20T,7,29,not used (corner chimney),-1,disconnected
+29886,WE20T,7,30,not used (corner chimney),-1,disconnected
+29887,WE20T,7,31,not used (corner chimney),-1,disconnected
+29952,WE01B,0,31,not used (corner chimney),-1,disconnected
+29953,WE01B,0,30,not used (corner chimney),-1,disconnected
+29954,WE01B,0,29,not used (corner chimney),-1,disconnected
+29955,WE01B,0,28,not used (corner chimney),-1,disconnected
+29956,WE01B,0,27,not used (corner chimney),-1,disconnected
+29957,WE01B,0,26,not used (corner chimney),-1,disconnected
+29958,WE01B,0,25,not used (corner chimney),-1,disconnected
+29959,WE01B,0,24,not used (corner chimney),-1,disconnected
+29960,WE01B,0,23,not used (corner chimney),-1,disconnected
+29961,WE01B,0,22,not used (corner chimney),-1,disconnected
+29962,WE01B,0,21,not used (corner chimney),-1,disconnected
+29963,WE01B,0,20,not used (corner chimney),-1,disconnected
+29964,WE01B,0,19,not used (corner chimney),-1,disconnected
+29965,WE01B,0,18,not used (corner chimney),-1,disconnected
+29966,WE01B,0,17,not used (corner chimney),-1,disconnected
+29967,WE01B,0,16,not used (corner chimney),-1,disconnected
+29968,WE01B,0,15,not used (corner chimney),-1,disconnected
+29969,WE01B,0,14,not used (corner chimney),-1,disconnected
+29970,WE01B,0,13,not used (corner chimney),-1,disconnected
+29971,WE01B,0,12,not used (corner chimney),-1,disconnected
+29972,WE01B,0,11,not used (corner chimney),-1,disconnected
+29973,WE01B,0,10,not used (corner chimney),-1,disconnected
+29974,WE01B,0,9,not used (corner chimney),-1,disconnected
+29975,WE01B,0,8,not used (corner chimney),-1,disconnected
+29976,WE01B,0,7,not used (corner chimney),-1,disconnected
+29977,WE01B,0,6,not used (corner chimney),-1,disconnected
+29978,WE01B,0,5,not used (corner chimney),-1,disconnected
+29979,WE01B,0,4,not used (corner chimney),-1,disconnected
+29980,WE01B,0,3,not used (corner chimney),-1,disconnected
+29981,WE01B,0,2,not used (corner chimney),-1,disconnected
+29982,WE01B,0,1,not used (corner chimney),-1,disconnected
+29983,WE01B,0,0,not used (corner chimney),-1,disconnected
+35719,WE02,0,24,isolated,-1,disconnected
+35736,WE02,0,7,isolated,-1,disconnected
+36932,WE06,2,27,not responding,2,good
+41389,WE20B,7,18,isolated,-1,disconnected
+41418,WE20B,8,21,isolated,-1,disconnected
+41440,WE20B,0,31,not used (corner chimney),-1,disconnected
+41441,WE20B,0,30,not used (corner chimney),-1,disconnected
+41442,WE20B,0,29,not used (corner chimney),-1,disconnected
+41443,WE20B,0,28,not used (corner chimney),-1,disconnected
+41444,WE20B,0,27,not used (corner chimney),-1,disconnected
+41445,WE20B,0,26,not used (corner chimney),-1,disconnected
+41446,WE20B,0,25,not used (corner chimney),-1,disconnected
+41447,WE20B,0,24,not used (corner chimney),-1,disconnected
+41448,WE20B,0,23,not used (corner chimney),-1,disconnected
+41449,WE20B,0,22,not used (corner chimney),-1,disconnected
+41450,WE20B,0,21,not used (corner chimney),-1,disconnected
+41451,WE20B,0,20,not used (corner chimney),-1,disconnected
+41452,WE20B,0,19,not used (corner chimney),-1,disconnected
+41453,WE20B,0,18,not used (corner chimney),-1,disconnected
+41454,WE20B,0,17,not used (corner chimney),-1,disconnected
+41455,WE20B,0,16,not used (corner chimney),-1,disconnected
+41456,WE20B,0,15,not used (corner chimney),-1,disconnected
+41457,WE20B,0,14,not used (corner chimney),-1,disconnected
+41458,WE20B,0,13,not used (corner chimney),-1,disconnected
+41459,WE20B,0,12,not used (corner chimney),-1,disconnected
+41460,WE20B,0,11,not used (corner chimney),-1,disconnected
+41461,WE20B,0,10,not used (corner chimney),-1,disconnected
+41462,WE20B,0,9,not used (corner chimney),-1,disconnected
+41463,WE20B,0,8,not used (corner chimney),-1,disconnected
+41464,WE20B,0,7,not used (corner chimney),-1,disconnected
+41465,WE20B,0,6,not used (corner chimney),-1,disconnected
+41466,WE20B,0,5,not used (corner chimney),-1,disconnected
+41467,WE20B,0,4,not used (corner chimney),-1,disconnected
+41468,WE20B,0,3,not used (corner chimney),-1,disconnected
+41469,WE20B,0,2,not used (corner chimney),-1,disconnected
+41470,WE20B,0,1,not used (corner chimney),-1,disconnected
+41471,WE20B,0,0,not used (corner chimney),-1,disconnected
+41501,WW01M,0,34,not responding,0,lownoise
+41660,WW01M,5,35,isolated,0,good
+42528,WW01T,7,31,not used (corner chimney),-1,disconnected
+42529,WW01T,7,30,not used (corner chimney),-1,disconnected
+42530,WW01T,7,29,not used (corner chimney),-1,disconnected
+42531,WW01T,7,28,not used (corner chimney),-1,disconnected
+42532,WW01T,7,27,not used (corner chimney),-1,disconnected
+42533,WW01T,7,26,not used (corner chimney),-1,disconnected
+42534,WW01T,7,25,not used (corner chimney),-1,disconnected
+42535,WW01T,7,24,not used (corner chimney),-1,disconnected
+42536,WW01T,7,23,not used (corner chimney),-1,disconnected
+42537,WW01T,7,22,not used (corner chimney),-1,disconnected
+42538,WW01T,7,21,not used (corner chimney),-1,disconnected
+42539,WW01T,7,20,not used (corner chimney),-1,disconnected
+42540,WW01T,7,19,not used (corner chimney),-1,disconnected
+42541,WW01T,7,18,not used (corner chimney),-1,disconnected
+42542,WW01T,7,17,not used (corner chimney),-1,disconnected
+42543,WW01T,7,16,not used (corner chimney),-1,disconnected
+42544,WW01T,7,15,not used (corner chimney),-1,disconnected
+42545,WW01T,7,14,not used (corner chimney),-1,disconnected
+42546,WW01T,7,13,not used (corner chimney),-1,disconnected
+42547,WW01T,7,12,not used (corner chimney),-1,disconnected
+42548,WW01T,7,11,not used (corner chimney),-1,disconnected
+42549,WW01T,7,10,not used (corner chimney),-1,disconnected
+42550,WW01T,7,9,not used (corner chimney),-1,disconnected
+42551,WW01T,7,8,not used (corner chimney),-1,disconnected
+42552,WW01T,7,7,not used (corner chimney),-1,disconnected
+42553,WW01T,7,6,not used (corner chimney),-1,disconnected
+42554,WW01T,7,5,not used (corner chimney),-1,disconnected
+42555,WW01T,7,4,not used (corner chimney),-1,disconnected
+42556,WW01T,7,3,not used (corner chimney),-1,disconnected
+42557,WW01T,7,2,not used (corner chimney),-1,disconnected
+42558,WW01T,7,1,not used (corner chimney),-1,disconnected
+42559,WW01T,7,0,not used (corner chimney),-1,disconnected
+43231,WW20T,0,63,isolated,0,dead
+43518,WW20T,1,30,isolated,0,dead
+43680,WW20T,7,0,not used (corner chimney),-1,disconnected
+43681,WW20T,7,1,not used (corner chimney),-1,disconnected
+43682,WW20T,7,2,not used (corner chimney),-1,disconnected
+43683,WW20T,7,3,not used (corner chimney),-1,disconnected
+43684,WW20T,7,4,not used (corner chimney),-1,disconnected
+43685,WW20T,7,5,not used (corner chimney),-1,disconnected
+43686,WW20T,7,6,not used (corner chimney),-1,disconnected
+43687,WW20T,7,7,not used (corner chimney),-1,disconnected
+43688,WW20T,7,8,not used (corner chimney),-1,disconnected
+43689,WW20T,7,9,not used (corner chimney),-1,disconnected
+43690,WW20T,7,10,not used (corner chimney),-1,disconnected
+43691,WW20T,7,11,not used (corner chimney),-1,disconnected
+43692,WW20T,7,12,not used (corner chimney),-1,disconnected
+43693,WW20T,7,13,not used (corner chimney),-1,disconnected
+43694,WW20T,7,14,not used (corner chimney),-1,disconnected
+43695,WW20T,7,15,not used (corner chimney),-1,disconnected
+43696,WW20T,7,16,not used (corner chimney),-1,disconnected
+43697,WW20T,7,17,not used (corner chimney),-1,disconnected
+43698,WW20T,7,18,not used (corner chimney),-1,disconnected
+43699,WW20T,7,19,not used (corner chimney),-1,disconnected
+43700,WW20T,7,20,not used (corner chimney),-1,disconnected
+43701,WW20T,7,21,not used (corner chimney),-1,disconnected
+43702,WW20T,7,22,not used (corner chimney),-1,disconnected
+43703,WW20T,7,23,not used (corner chimney),-1,disconnected
+43704,WW20T,7,24,not used (corner chimney),-1,disconnected
+43705,WW20T,7,25,not used (corner chimney),-1,disconnected
+43706,WW20T,7,26,not used (corner chimney),-1,disconnected
+43707,WW20T,7,27,not used (corner chimney),-1,disconnected
+43708,WW20T,7,28,not used (corner chimney),-1,disconnected
+43709,WW20T,7,29,not used (corner chimney),-1,disconnected
+43710,WW20T,7,30,not used (corner chimney),-1,disconnected
+43711,WW20T,7,31,not used (corner chimney),-1,disconnected
+44051,WW02,8,12,isolated,1,dead
+49039,WW20B,6,16,not responding,1,good
+49216,WW20B,8,63,not responding,1,dead
+49472,WW20B,0,31,not used (corner chimney),-1,disconnected
+49473,WW20B,0,30,not used (corner chimney),-1,disconnected
+49474,WW20B,0,29,not used (corner chimney),-1,disconnected
+49475,WW20B,0,28,not used (corner chimney),-1,disconnected
+49476,WW20B,0,27,not used (corner chimney),-1,disconnected
+49477,WW20B,0,26,not used (corner chimney),-1,disconnected
+49478,WW20B,0,25,not used (corner chimney),-1,disconnected
+49479,WW20B,0,24,not used (corner chimney),-1,disconnected
+49480,WW20B,0,23,not used (corner chimney),-1,disconnected
+49481,WW20B,0,22,not used (corner chimney),-1,disconnected
+49482,WW20B,0,21,not used (corner chimney),-1,disconnected
+49483,WW20B,0,20,not used (corner chimney),-1,disconnected
+49484,WW20B,0,19,not used (corner chimney),-1,disconnected
+49485,WW20B,0,18,not used (corner chimney),-1,disconnected
+49486,WW20B,0,17,not used (corner chimney),-1,disconnected
+49487,WW20B,0,16,not used (corner chimney),-1,disconnected
+49488,WW20B,0,15,not used (corner chimney),-1,disconnected
+49489,WW20B,0,14,not used (corner chimney),-1,disconnected
+49490,WW20B,0,13,not used (corner chimney),-1,disconnected
+49491,WW20B,0,12,not used (corner chimney),-1,disconnected
+49492,WW20B,0,11,not used (corner chimney),-1,disconnected
+49493,WW20B,0,10,not used (corner chimney),-1,disconnected
+49494,WW20B,0,9,not used (corner chimney),-1,disconnected
+49495,WW20B,0,8,not used (corner chimney),-1,disconnected
+49496,WW20B,0,7,not used (corner chimney),-1,disconnected
+49497,WW20B,0,6,not used (corner chimney),-1,disconnected
+49498,WW20B,0,5,not used (corner chimney),-1,disconnected
+49499,WW20B,0,4,not used (corner chimney),-1,disconnected
+49500,WW20B,0,3,not used (corner chimney),-1,disconnected
+49501,WW20B,0,2,not used (corner chimney),-1,disconnected
+49502,WW20B,0,1,not used (corner chimney),-1,disconnected
+49503,WW20B,0,0,not used (corner chimney),-1,disconnected
+49536,WW01B,0,31,not used (corner chimney),-1,disconnected
+49537,WW01B,0,30,not used (corner chimney),-1,disconnected
+49538,WW01B,0,29,not used (corner chimney),-1,disconnected
+49539,WW01B,0,28,not used (corner chimney),-1,disconnected
+49540,WW01B,0,27,not used (corner chimney),-1,disconnected
+49541,WW01B,0,26,not used (corner chimney),-1,disconnected
+49542,WW01B,0,25,not used (corner chimney),-1,disconnected
+49543,WW01B,0,24,not used (corner chimney),-1,disconnected
+49544,WW01B,0,23,not used (corner chimney),-1,disconnected
+49545,WW01B,0,22,not used (corner chimney),-1,disconnected
+49546,WW01B,0,21,not used (corner chimney),-1,disconnected
+49547,WW01B,0,20,not used (corner chimney),-1,disconnected
+49548,WW01B,0,19,not used (corner chimney),-1,disconnected
+49549,WW01B,0,18,not used (corner chimney),-1,disconnected
+49550,WW01B,0,17,not used (corner chimney),-1,disconnected
+49551,WW01B,0,16,not used (corner chimney),-1,disconnected
+49552,WW01B,0,15,not used (corner chimney),-1,disconnected
+49553,WW01B,0,14,not used (corner chimney),-1,disconnected
+49554,WW01B,0,13,not used (corner chimney),-1,disconnected
+49555,WW01B,0,12,not used (corner chimney),-1,disconnected
+49556,WW01B,0,11,not used (corner chimney),-1,disconnected
+49557,WW01B,0,10,not used (corner chimney),-1,disconnected
+49558,WW01B,0,9,not used (corner chimney),-1,disconnected
+49559,WW01B,0,8,not used (corner chimney),-1,disconnected
+49560,WW01B,0,7,not used (corner chimney),-1,disconnected
+49561,WW01B,0,6,not used (corner chimney),-1,disconnected
+49562,WW01B,0,5,not used (corner chimney),-1,disconnected
+49563,WW01B,0,4,not used (corner chimney),-1,disconnected
+49564,WW01B,0,3,not used (corner chimney),-1,disconnected
+49565,WW01B,0,2,not used (corner chimney),-1,disconnected
+49566,WW01B,0,1,not used (corner chimney),-1,disconnected
+49567,WW01B,0,0,not used (corner chimney),-1,disconnected
+49588,WW01B,8,11,isolated,-1,disconnected
+49619,WW01B,7,12,isolated,-1,disconnected
+49686,WW01B,5,9,isolated,2,good
+50080,WW01B,0,63,not cabled,2,dead
+50081,WW01B,0,62,not cabled,2,dead
+50082,WW01B,0,61,not cabled,2,dead
+50083,WW01B,0,60,not cabled,2,dead
+50084,WW01B,0,59,not cabled,2,dead
+50085,WW01B,0,58,not cabled,2,dead
+50086,WW01B,0,57,not cabled,2,dead
+50087,WW01B,0,56,not cabled,2,dead
+50088,WW01B,0,55,not cabled,2,dead
+50089,WW01B,0,54,not cabled,2,dead
+50090,WW01B,0,53,not cabled,2,dead
+50091,WW01B,0,52,not cabled,2,dead
+50092,WW01B,0,51,not cabled,2,dead
+50093,WW01B,0,50,not cabled,2,dead
+50094,WW01B,0,49,not cabled,2,dead
+50095,WW01B,0,48,not cabled,2,dead
+50096,WW01B,0,47,not cabled,2,dead
+50097,WW01B,0,46,not cabled,2,dead
+50098,WW01B,0,45,not cabled,2,dead
+50099,WW01B,0,44,not cabled,2,dead
+50100,WW01B,0,43,not cabled,2,dead
+50101,WW01B,0,42,not cabled,2,dead
+50102,WW01B,0,41,not cabled,2,dead
+50103,WW01B,0,40,not cabled,2,dead
+50104,WW01B,0,39,not cabled,2,dead
+50105,WW01B,0,38,not cabled,2,dead
+50106,WW01B,0,37,not cabled,2,dead
+50107,WW01B,0,36,not cabled,2,dead
+50108,WW01B,0,35,not cabled,2,dead
+50109,WW01B,0,34,not cabled,2,dead
+50110,WW01B,0,33,not cabled,2,dead
+50111,WW01B,0,32,not cabled,2,dead
+51900,WW08,1,35,not responding,2,dead
+55271,WW19,8,56,isolated,-1,disconnected
+55288,WW19,8,39,isolated,-1,disconnected

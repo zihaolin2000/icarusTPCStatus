@@ -1,0 +1,17 @@
+tpc plane channels       RMS/nbr signal/nbr  DB   (neighbours = 4 blocks each side, same plane)
+EE  Ind2  4288-4319        0.79       0.19  dead   <-- normal noise, no signal
+EE  Coll  9472-9503        0.82       0.45  dead
+EW  Ind2  16544-16575       0.97       1.13  dead
+EW  Ind2  20160-20191       1.37       0.34  good   <-- normal noise, no signal
+EW  Ind2  21312-21343       0.62       0.07  good
+EW  Ind2  21568-21599       0.95       1.11  dead
+EW  Coll  27040-27071       2.66       0.22  good   <-- normal noise, no signal
+WE  Ind2  30496-30527       0.70       1.82  disconnected
+WE  Ind2  33056-33087       0.91       0.41  dead
+WE  Coll  38240-38271       0.93       0.57  dead
+WE  Coll  41248-41279       1.10       0.03  good   <-- normal noise, no signal
+WE  Coll  41280-41311       1.03       0.28  good   <-- normal noise, no signal
+WW  Ind2  46432-46463       0.92       1.09  dead
+WW  Ind2  49312-49343       1.00       0.28  good   <-- normal noise, no signal
+WW  Coll  49792-49823       1.14       0.97  disconnected
+WW  Coll  52768-52799       1.00       1.10  dead

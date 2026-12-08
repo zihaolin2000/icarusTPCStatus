@@ -1,0 +1,39 @@
+tpc plane channels       RMS/nbr signal/nbr  DB   (neighbours = 4 blocks each side, same plane)
+EE  Ind2  4288-4319        0.82       0.08  dead   <-- normal noise, no signal
+EE  Ind2  5760-5791        0.00       0.00  good
+EE  Ind2  5792-5823         nan       0.00  good
+EE  Ind2  5824-5855         nan       0.00  good
+EE  Ind2  5856-5887         nan       0.00  good
+EE  Ind2  5888-5919         nan       0.00  good
+EE  Ind2  5920-5951         nan       0.00  good
+EE  Ind2  5952-5983         nan       0.00  good
+EE  Ind2  5984-6015         nan       0.00  good
+EE  Ind2  6016-6047        0.00       0.00  good
+EE  Ind2  6656-6687        1.03       0.31  good   <-- normal noise, no signal
+EE  Coll  9472-9503        0.80       0.34  dead   <-- normal noise, no signal
+EE  Coll  10944-10975       0.00       0.00  good
+EE  Coll  10976-11007        nan       0.00  good
+EE  Coll  11008-11039        nan       0.00  good
+EE  Coll  11040-11071        nan       0.00  good
+EE  Coll  11072-11103        nan       0.00  good
+EE  Coll  11104-11135        nan       0.00  good
+EE  Coll  11136-11167        nan       0.00  good
+EE  Coll  11168-11199        nan       0.00  good
+EE  Coll  11200-11231       0.00       0.00  good
+EE  Coll  12768-12799       1.35       0.33  good   <-- normal noise, no signal
+EE  Coll  13632-13663       1.06       0.23  good   <-- normal noise, no signal
+EW  Ind2  16544-16575       0.99       1.02  dead
+EW  Ind2  20960-20991       0.73       0.01  good   <-- normal noise, no signal
+EW  Ind2  21312-21343       0.64       0.07  good
+EW  Ind2  21568-21599       0.95       0.90  dead
+EW  Coll  27296-27327       0.85       0.20  good   <-- normal noise, no signal
+WE  Ind2  30496-30527       0.83       1.55  disconnected
+WE  Ind2  33056-33087       0.87       0.37  dead
+WE  Ind2  34592-34623       1.10       0.32  good   <-- normal noise, no signal
+WE  Coll  38240-38271       0.89       0.58  dead
+WW  Ind2  46432-46463       0.76       0.07  dead   <-- normal noise, no signal
+WW  Ind2  48768-48799       0.85       0.19  good   <-- normal noise, no signal
+WW  Coll  49792-49823       1.13       1.31  disconnected
+WW  Coll  50080-50111       0.35       0.00  dead
+WW  Coll  52768-52799       0.84       0.22  dead   <-- normal noise, no signal
+WW  Coll  55104-55135       1.02       0.30  good   <-- normal noise, no signal

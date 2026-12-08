@@ -1,0 +1,4 @@
+# Standard stage0 (raw digits kept, current DB tag), plus the decoder's unfiltered waveforms
+# (daqTPCROI:PHYSCRATEDATATPCxxRAW): no noise removal and no channel-status masking.
+#include "stage0_run2_raw_icarus.fcl"
+physics.producers.daqTPCROI.OutputRawWaveform: true

@@ -1,0 +1,13 @@
+# Copy only the raw events with tracks crossing EW18/7, WE18/4 and WW19/3 (chosen from wvf_stats).
+process_name: Skim
+source: { module_type: RootInput }
+physics: {
+  filters: { sel: { module_type: EventIDFilter
+                    idsToMatch: [ "14907:*:30645", "14907:*:31356", "14907:*:33219", "14907:*:30060",
+                                  "14907:*:31077", "14907:*:32769", "14907:*:31185", "14907:*:33075" ] } }
+  p: [ sel ]
+  e: [ out ]
+  trigger_paths: [ p ]
+  end_paths: [ e ]
+}
+outputs: { out: { module_type: RootOutput fileName: "raw_run14907_8evt.root" SelectEvents: [ p ] } }

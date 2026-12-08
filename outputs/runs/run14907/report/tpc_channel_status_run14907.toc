@@ -1,0 +1,28 @@
+\contentsline {section}{\numberline {1}Summary}{2}{section.1}%
+\contentsline {section}{\numberline {2}Terms: flanges, boards and blocks}{2}{section.2}%
+\contentsline {section}{\numberline {3}Data and method}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}How the numbers are calculated}{3}{subsection.3.1}%
+\contentsline {paragraph}{Noise level (truncated RMS).}{3}{section*.2}%
+\contentsline {paragraph}{Hit.}{4}{section*.3}%
+\contentsline {paragraph}{Occupancy.}{4}{section*.4}%
+\contentsline {paragraph}{Signal score and RMS ratio (the numbers in the board tables).}{4}{section*.5}%
+\contentsline {paragraph}{Amplitude cross-check.}{4}{section*.6}%
+\contentsline {paragraph}{Limitations.}{4}{section*.7}%
+\contentsline {section}{\numberline {4}Finding: blocks that are noisy but blind}{5}{section.4}%
+\contentsline {section}{\numberline {5}Why the RMS check misses it}{6}{section.5}%
+\contentsline {section}{\numberline {6}Channel lists}{6}{section.6}%
+\contentsline {section}{\numberline {7}November 2025 to November 2026: when each board changed}{9}{section.7}%
+\contentsline {paragraph}{The trigger stream does not matter for this.}{9}{section*.8}%
+\contentsline {paragraph}{Why the same board shows up dead on Induction 2 and Collection.}{9}{section*.9}%
+\contentsline {paragraph}{When the boards changed.}{12}{section*.10}%
+\contentsline {paragraph}{Low amplitude with near-normal RMS holds in every run.}{13}{section*.11}%
+\contentsline {paragraph}{The EE12 flange gap is specific to run 14311.}{13}{section*.12}%
+\contentsline {section}{\numberline {8}Baselines next to neighbouring boards, and a timeline per board}{13}{section.8}%
+\contentsline {paragraph}{Every board half has its own flat baseline.}{13}{section*.13}%
+\contentsline {paragraph}{When a board fails, its baseline drops by about 1.5--2\,ADC and its coherent noise mostly disappears.}{13}{section*.14}%
+\contentsline {paragraph}{Other things the baseline plots show.}{15}{section*.15}%
+\contentsline {paragraph}{Timeline.}{15}{section*.16}%
+\contentsline {section}{\numberline {9}Comparison with the list of not-active wires (29 October 2026)}{16}{section.9}%
+\contentsline {section}{\numberline {10}Titus wire number to channel number}{16}{section.10}%
+\contentsline {section}{\numberline {11}Caveats and next steps}{20}{section.11}%
+\contentsline {section}{\numberline {12}How to reproduce}{21}{section.12}%

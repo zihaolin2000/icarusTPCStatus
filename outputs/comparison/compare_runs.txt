@@ -1,0 +1,20 @@
+   run date       stream               trRMS Coll trRMS Ind2 trRMS Ind1 excess Coll occ Coll  dead noisy ped Coll  pedSig
+-------------------------------------------------------------------------------------------------------------------------
+ 13821 2025-11-02 OffBeamBNBMAJORITY        3.052      3.196      5.385       0.131   0.3224    36    82  -2018.3   3.242
+ 13878 2025-11-15 OffBeamBNBMINBIAS         3.038      3.179      5.352       0.128   0.3135    22    30  -2018.5   3.219
+ 13967 2025-12-25 OffBeamBNBMAJORITY        3.044      3.186      5.373       0.133   0.3203    16    30  -2018.1   3.232
+ 14003 2026-01-18 OffBeamBNBMINBIAS         3.031      3.177      5.370       0.124   0.3014    15    27  -2017.9   3.208
+ 14082 2026-03-01 OffBeamBNBMINBIAS         3.029      3.174      5.373       0.130   0.3348    14    28  -2017.8   3.213
+ 14156 2026-03-23 OffBeamBNBMINBIAS         3.029      3.174      5.366       0.123   0.3046    12    29  -2017.9   3.205
+ 14190 2026-04-10 OffBeamBNBMINBIAS         3.030      3.175      5.372       0.132   0.3299    14    29  -2018.0   3.218
+ 14206 2026-04-17 OffBeamBNBMAJORITY        3.040      3.181      5.367       0.135   0.3332    21    27  -2018.4   3.235
+ 14256 2026-05-12 OffBeamBNBMINBIAS         3.032      3.176      5.377       0.128   0.3215    15    24  -2018.0   3.216
+ 14286 2026-06-04 OffBeamBNBMAJORITY        3.037      3.182      5.360       0.132   0.3333    20    29  -2018.0   3.225
+ 14311 2026-06-20 OffBeamMINBIASCALIB       3.026      3.168      5.336       0.130   0.3319    31    38  -2018.2   3.211
+ 14368 2026-06-30 OffBeamBNBMINBIAS         3.038      3.178      5.362       0.125   0.3129    20    36  -2018.3   3.219
+ 14404 2026-07-12 OffBeamBNBMINBIAS         3.043      3.183      5.361       0.124   0.2995    20    37  -2018.4   3.218
+ 14843 2026-10-06 OffBeamBNBMINBIAS         3.039      3.186      5.357       0.127   0.3082    16     9  -2018.0   3.217
+ 14888 2026-10-25 OffBeamBNBMINBIAS         3.040      3.184      5.368       0.131   0.3191    18    18  -2018.4   3.227
+ 14907 2026-11-03 BNBMAJORITY               3.038      3.180      5.363       0.124   0.2983    23     8  -2018.5   3.215
+
+trRMS = median truncated RMS (ADC); excess = median(RMS - trRMS); occ = fraction of channels with |max| > 5 x trRMS per event; values averaged over the 4 TPCs. dead/noisy summed over all planes.

@@ -1,0 +1,30 @@
+waveform                  TPC  plane    nch  medRMS medTrRMS  medMax  p99Max  maxMax  dead  noisy  big
+------------------------------------------------------------------------------------------------------
+raw (pedestal-subtracted) EE   Ind1    2112    5.60     5.50    22.0   117.9     316     0      5    0
+raw (pedestal-subtracted) EE   Ind2    5600    3.29     3.15    12.0   135.0     463     3      0    0
+raw (pedestal-subtracted) EE   Coll    5600    3.24     3.09    12.0   327.0     521     2     28    0
+raw (pedestal-subtracted) EW   Ind1    2112    5.48     5.38    22.0    83.0     104     1      0    0
+raw (pedestal-subtracted) EW   Ind2    5600    3.35     3.19    12.5   112.0     184     0      1    0
+raw (pedestal-subtracted) EW   Coll    5600    3.12     2.99    12.0   364.0     943     7      3    0
+raw (pedestal-subtracted) WE   Ind1    2112    5.43     5.32    22.0   127.0     156     1      0    0
+raw (pedestal-subtracted) WE   Ind2    5600    3.31     3.17    12.0   150.0     577     0      0    0
+raw (pedestal-subtracted) WE   Coll    5600    3.20     3.06    12.0   274.0     541     2      0    0
+raw (pedestal-subtracted) WW   Ind1    2112    5.36     5.25    22.0   263.9     296     2      0    0
+raw (pedestal-subtracted) WW   Ind2    5600    3.38     3.22    13.0   160.0     292     1      0    0
+raw (pedestal-subtracted) WW   Coll    5600    3.15     3.02    12.0   360.0     860     1      0    0
+
+noise-filtered            EE   Ind1    2112    3.86     3.75    18.5   118.8     142    17      2    0
+noise-filtered            EE   Ind2    5600    2.55     2.52    10.0   135.0     465    41      0    0
+noise-filtered            EE   Coll    5600    2.61     2.56    10.0   329.0     522    43     31    0
+noise-filtered            EW   Ind1    2112    3.88     3.74    20.0    83.0      98    19      0    0
+noise-filtered            EW   Ind2    5600    2.56     2.53    10.0   112.0     183    69      1    0
+noise-filtered            EW   Coll    5600    2.54     2.49    10.0   363.0     949     8      0    0
+noise-filtered            WE   Ind1    2112    3.89     3.78    19.0   129.9     157     9      0    0
+noise-filtered            WE   Ind2    5600    2.54     2.51    10.0   151.0     572    37      0    0
+noise-filtered            WE   Coll    5600    2.60     2.55    10.0   274.0     539    33      2    0
+noise-filtered            WW   Ind1    2112    3.83     3.55    20.0   267.0     296     4      1    0
+noise-filtered            WW   Ind2    5600    2.56     2.53    10.0   160.0     294    35      0    0
+noise-filtered            WW   Coll    5600    2.53     2.48    10.0   361.1     859    66      0    0
+
+Per-channel values are medians over 50 events (maxMax/p99Max/big use the max over events).
+Unconnected channels (no wires) excluded. dead: trunc RMS < 0.5 ADC; noisy: trunc RMS > 2.0x TPC/plane median; big: |max| >= 2000 ADC.

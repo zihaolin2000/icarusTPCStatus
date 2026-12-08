@@ -1,0 +1,461 @@
+waveform,tpc,plane,channel,rms_med,rmsTrunc_med,maxAbs_max,flags
+raw (pedestal-subtracted),EE,Ind1,1824,43.93,43.75,249,noisy
+raw (pedestal-subtracted),EE,Ind1,1827,30.42,29.43,164,noisy
+raw (pedestal-subtracted),EE,Ind1,1829,29.53,28.53,159,noisy
+raw (pedestal-subtracted),EE,Ind1,1889,12.30,11.94,67,noisy
+raw (pedestal-subtracted),EE,Ind1,1891,11.85,11.61,67,noisy
+raw (pedestal-subtracted),EE,Ind1,2013,0.75,0.00,3,dead
+raw (pedestal-subtracted),EE,Ind2,3725,0.74,0.00,3,dead
+raw (pedestal-subtracted),EE,Coll,8640,7.07,7.00,176,noisy
+raw (pedestal-subtracted),EE,Coll,8641,7.73,7.67,177,noisy
+raw (pedestal-subtracted),EE,Coll,8642,7.33,7.25,153,noisy
+raw (pedestal-subtracted),EE,Coll,8643,7.32,7.27,219,noisy
+raw (pedestal-subtracted),EE,Coll,8644,7.52,7.47,157,noisy
+raw (pedestal-subtracted),EE,Coll,8645,7.35,7.30,220,noisy
+raw (pedestal-subtracted),EE,Coll,8646,6.97,6.94,198,noisy
+raw (pedestal-subtracted),EE,Coll,8647,7.74,7.73,252,noisy
+raw (pedestal-subtracted),EE,Coll,8648,7.28,7.24,250,noisy
+raw (pedestal-subtracted),EE,Coll,8649,7.32,7.27,247,noisy
+raw (pedestal-subtracted),EE,Coll,8650,6.98,6.93,359,noisy
+raw (pedestal-subtracted),EE,Coll,8651,7.17,7.14,199,noisy
+raw (pedestal-subtracted),EE,Coll,8652,6.74,6.70,155,noisy
+raw (pedestal-subtracted),EE,Coll,8653,6.58,6.53,173,noisy
+raw (pedestal-subtracted),EE,Coll,8654,6.38,6.35,171,noisy
+raw (pedestal-subtracted),EE,Coll,8655,6.97,6.94,205,noisy
+raw (pedestal-subtracted),EE,Coll,8657,6.64,6.62,91,noisy
+raw (pedestal-subtracted),EE,Coll,8658,6.35,6.34,72,noisy
+raw (pedestal-subtracted),EE,Coll,8663,6.28,6.26,100,noisy
+raw (pedestal-subtracted),EE,Coll,8979,0.00,0.00,53636,dead,big
+raw (pedestal-subtracted),EE,Coll,9391,0.76,0.00,3,dead
+raw (pedestal-subtracted),EE,Coll,10138,6.46,6.20,103,noisy
+raw (pedestal-subtracted),EW,Ind1,15737,0.00,0.00,0,dead
+raw (pedestal-subtracted),EW,Coll,25662,0.73,0.00,29,dead
+raw (pedestal-subtracted),EW,Coll,26747,0.72,0.00,3,dead
+raw (pedestal-subtracted),EW,Coll,27040,6.34,6.19,133,noisy
+raw (pedestal-subtracted),EW,Coll,27070,6.18,6.08,129,noisy
+raw (pedestal-subtracted),EW,Coll,27071,7.61,7.54,181,noisy
+raw (pedestal-subtracted),EW,Coll,27298,0.73,0.00,3,dead
+raw (pedestal-subtracted),EW,Coll,27393,0.72,0.00,3,dead
+raw (pedestal-subtracted),WE,Ind1,29042,0.75,0.00,3,dead
+raw (pedestal-subtracted),WE,Coll,40062,3.27,3.11,2028,big
+raw (pedestal-subtracted),WE,Coll,40063,3.24,3.08,2030,big
+raw (pedestal-subtracted),WE,Coll,40064,3.46,3.25,2024,big
+raw (pedestal-subtracted),WE,Coll,40065,3.28,3.12,2015,big
+raw (pedestal-subtracted),WE,Coll,40480,0.42,0.00,7,dead
+raw (pedestal-subtracted),WE,Coll,40483,0.78,0.36,7,dead
+raw (pedestal-subtracted),WW,Coll,49686,0.74,0.00,3,dead
+raw (pedestal-subtracted),WW,Coll,50673,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,167,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1795,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1796,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1824,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1826,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1827,30.32,29.29,163,noisy
+noise-filtered,EE,Ind1,1828,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1829,29.32,28.35,157,noisy
+noise-filtered,EE,Ind1,1830,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1858,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1860,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1887,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1888,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1889,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1890,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1891,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1892,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,1922,0.00,0.00,0,dead
+noise-filtered,EE,Ind1,2013,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,2525,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,2806,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,3355,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,3725,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,3743,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4262,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4288,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4289,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4290,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4291,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4292,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4293,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4294,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4295,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4296,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4297,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4298,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4299,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4300,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4301,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4302,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4303,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4304,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4305,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4306,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4307,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4308,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4309,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4310,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4311,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4312,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4313,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4314,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4315,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4316,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4317,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4318,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,4319,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,5572,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,6289,0.00,0.00,0,dead
+noise-filtered,EE,Ind2,7402,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8523,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8524,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8525,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8526,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8527,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8640,6.11,6.00,177,noisy
+noise-filtered,EE,Coll,8641,6.95,6.88,181,noisy
+noise-filtered,EE,Coll,8642,6.49,6.44,154,noisy
+noise-filtered,EE,Coll,8643,6.51,6.44,216,noisy
+noise-filtered,EE,Coll,8644,6.70,6.61,157,noisy
+noise-filtered,EE,Coll,8645,6.61,6.55,220,noisy
+noise-filtered,EE,Coll,8646,6.24,6.23,198,noisy
+noise-filtered,EE,Coll,8647,6.87,6.78,252,noisy
+noise-filtered,EE,Coll,8648,6.47,6.36,251,noisy
+noise-filtered,EE,Coll,8649,6.50,6.48,248,noisy
+noise-filtered,EE,Coll,8650,6.16,6.11,360,noisy
+noise-filtered,EE,Coll,8651,6.35,6.28,202,noisy
+noise-filtered,EE,Coll,8652,6.02,5.91,158,noisy
+noise-filtered,EE,Coll,8653,5.91,5.82,176,noisy
+noise-filtered,EE,Coll,8654,5.60,5.51,174,noisy
+noise-filtered,EE,Coll,8655,6.12,6.08,208,noisy
+noise-filtered,EE,Coll,8656,5.32,5.26,328,noisy
+noise-filtered,EE,Coll,8657,5.78,5.72,90,noisy
+noise-filtered,EE,Coll,8658,5.59,5.52,72,noisy
+noise-filtered,EE,Coll,8659,5.32,5.30,54,noisy
+noise-filtered,EE,Coll,8660,5.41,5.41,90,noisy
+noise-filtered,EE,Coll,8663,5.43,5.38,102,noisy
+noise-filtered,EE,Coll,8945,0.00,0.00,0,dead
+noise-filtered,EE,Coll,8979,1.87,1.75,12203,big
+noise-filtered,EE,Coll,9180,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9387,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9391,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9472,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9473,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9474,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9475,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9476,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9477,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9478,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9479,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9480,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9481,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9482,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9483,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9484,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9485,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9486,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9487,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9488,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9489,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9490,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9491,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9492,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9493,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9494,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9495,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9496,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9497,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9498,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9499,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9500,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9501,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9502,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9503,0.00,0.00,0,dead
+noise-filtered,EE,Coll,9664,0.00,0.00,0,dead
+noise-filtered,EE,Coll,10138,5.72,5.54,105,noisy
+noise-filtered,EE,Coll,12051,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,14028,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,14403,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,15307,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,15737,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16017,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16018,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16019,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16020,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16021,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16022,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16023,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16024,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16025,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16026,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16027,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16028,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16029,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16030,0.00,0.00,0,dead
+noise-filtered,EW,Ind1,16031,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16544,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16545,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16546,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16547,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16548,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16549,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16550,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16551,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16552,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16553,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16554,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16555,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16556,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16557,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16558,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16559,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16560,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16561,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16562,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16563,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16564,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16565,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16566,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16567,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16568,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16569,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16570,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16571,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16572,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16573,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16574,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16575,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,16937,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,17201,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,18132,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,18609,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,19580,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21568,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21569,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21570,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21571,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21572,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21573,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21574,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21575,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21576,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21577,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21578,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21579,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21580,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21581,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21582,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21583,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21584,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21585,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21586,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21587,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21588,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21589,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21590,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21591,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21592,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21593,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21594,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21595,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21596,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21597,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21598,0.00,0.00,0,dead
+noise-filtered,EW,Ind2,21599,0.00,0.00,0,dead
+noise-filtered,EW,Coll,23225,0.00,0.00,0,dead
+noise-filtered,EW,Coll,23457,0.00,0.00,0,dead
+noise-filtered,EW,Coll,23984,0.00,0.00,0,dead
+noise-filtered,EW,Coll,23985,0.00,0.00,0,dead
+noise-filtered,EW,Coll,25662,0.00,0.00,0,dead
+noise-filtered,EW,Coll,27219,0.00,0.00,0,dead
+noise-filtered,EW,Coll,27231,0.00,0.00,0,dead
+noise-filtered,EW,Coll,27335,0.00,0.00,0,dead
+noise-filtered,EW,Coll,27390,5.56,5.54,38,noisy
+noise-filtered,WE,Ind1,27967,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28640,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28804,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28805,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28806,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28807,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28808,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28809,0.00,0.00,0,dead
+noise-filtered,WE,Ind1,28810,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,30705,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,31316,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,31317,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,31726,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33056,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33057,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33058,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33059,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33060,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33061,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33062,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33063,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33064,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33065,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33066,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33067,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33068,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33069,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33070,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33071,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33072,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33073,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33074,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33075,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33076,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33077,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33078,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33079,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33080,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33081,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33082,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33083,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33084,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33085,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33086,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,33087,0.00,0.00,0,dead
+noise-filtered,WE,Ind2,34220,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38240,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38241,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38242,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38243,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38244,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38245,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38246,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38247,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38248,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38249,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38250,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38251,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38252,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38253,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38254,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38255,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38256,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38257,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38258,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38259,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38260,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38261,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38262,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38263,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38264,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38265,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38266,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38267,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38268,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38269,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38270,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38271,0.00,0.00,0,dead
+noise-filtered,WE,Coll,38294,0.00,0.00,0,dead
+noise-filtered,WE,Coll,39297,5.79,5.69,66,noisy
+noise-filtered,WE,Coll,39298,5.79,5.66,62,noisy
+noise-filtered,WE,Coll,40062,2.86,2.79,2031,big
+noise-filtered,WE,Coll,40063,2.65,2.59,2033,big
+noise-filtered,WE,Coll,40064,2.54,2.50,2029,big
+noise-filtered,WE,Coll,40065,2.62,2.55,2015,big
+noise-filtered,WW,Ind1,41501,0.00,0.00,0,dead
+noise-filtered,WW,Ind1,42851,0.00,0.00,0,dead
+noise-filtered,WW,Ind1,43231,0.00,0.00,0,dead
+noise-filtered,WW,Ind1,43518,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,44051,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46432,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46433,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46434,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46435,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46436,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46437,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46438,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46439,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46440,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46441,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46442,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46443,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46444,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46445,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46446,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46447,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46448,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46449,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46450,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46451,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46452,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46453,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46454,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46455,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46456,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46457,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46458,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46459,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46460,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46461,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46462,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,46463,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,47914,0.00,0.00,0,dead
+noise-filtered,WW,Ind2,49216,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50080,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50081,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50082,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50083,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50084,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50085,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50086,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50087,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50088,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50089,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50090,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50091,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50092,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50093,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50094,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50095,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50096,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50097,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50098,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50099,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50100,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50101,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50102,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50103,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50104,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50105,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50106,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50107,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50108,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50109,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50110,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50111,0.00,0.00,0,dead
+noise-filtered,WW,Coll,50673,0.00,0.00,0,dead
+noise-filtered,WW,Coll,51900,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52768,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52769,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52770,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52771,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52772,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52773,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52774,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52775,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52776,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52777,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52778,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52779,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52780,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52781,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52782,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52783,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52784,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52785,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52786,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52787,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52788,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52789,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52790,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52791,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52792,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52793,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52794,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52795,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52796,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52797,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52798,0.00,0.00,0,dead
+noise-filtered,WW,Coll,52799,0.00,0.00,0,dead

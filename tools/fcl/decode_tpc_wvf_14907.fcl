@@ -1,0 +1,17 @@
+#include "stage0_icarus_driver_common.fcl"
+
+process_name: WvfCheck
+
+physics.path:          [ daqTPCROI ]
+physics.outana:        [ ]
+physics.trigger_paths: [ path ]
+physics.end_paths:     [ streamROOT ]
+
+physics.producers.daqTPCROI.OutputRawWaveform: true
+
+physics.analyzers.purityinfoana0.SelectEvents: [ path ]
+physics.analyzers.purityinfoana1.SelectEvents: [ path ]
+
+outputs.rootOutput.fileName: "decoded_tpc_%r_all.root"
+outputs.rootOutput.outputCommands: [ "drop *", "keep raw::RawDigits_daqTPCROI_*_*" ]
+services.TFileService.fileName: "decode_hist.root"
